@@ -68,13 +68,18 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-app);
       color: var(--text-primary);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -149,6 +154,7 @@
     }
 
     .app-shell {
+      width: 100%;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100dvh;
@@ -162,13 +168,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 20px;
+      gap: 10px;
+      padding: 12px 16px;
+      width: 100%;
     }
 
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
     }
 
     .brand-dot {
@@ -176,12 +186,16 @@
       height: 10px;
       border-radius: 3px;
       background: var(--brand);
+      flex-shrink: 0;
     }
 
     .brand-title {
       font-size: 15px;
       font-weight: 600;
       letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-divider {
@@ -199,6 +213,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -212,6 +227,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
       transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
@@ -232,6 +248,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .sim-pill.active {
@@ -241,8 +258,9 @@
     }
 
     main {
-      padding: 4px 20px 24px;
+      padding: 4px 16px 24px;
       flex: 1;
+      width: 100%;
     }
 
     .view {
@@ -269,9 +287,10 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-card);
       margin-bottom: 14px;
+      width: 100%;
     }
 
     .eyebrow {
@@ -291,7 +310,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 14px;
+    }
+
+    .hero-date-row .eyebrow {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .status-tag {
@@ -302,6 +329,8 @@
       border-radius: 99px;
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .status-tag.work {
@@ -324,12 +353,18 @@
       color: var(--optional-text);
     }
 
+    .status-tag.pending {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
     .hero-headline {
-      font-size: 26px;
+      font-size: clamp(22px, 6vw, 26px);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.18;
+      line-height: 1.2;
       margin-bottom: 8px;
+      word-break: break-word;
     }
 
     .hero-sub {
@@ -340,7 +375,7 @@
 
     .hero-meta-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       padding-top: 16px;
       border-top: 1px solid var(--border-hairline);
@@ -350,6 +385,7 @@
       background: var(--bg-subtle);
       border-radius: var(--radius-md);
       padding: 12px;
+      min-width: 0;
     }
 
     .meta-label {
@@ -359,16 +395,24 @@
     }
 
     .meta-val {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
+      line-height: 1.3;
+      word-break: break-word;
     }
 
     .weather-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .weather-info {
+      min-width: 0;
+      flex: 1 1 160px;
     }
 
     .weather-main {
@@ -376,6 +420,7 @@
       align-items: baseline;
       gap: 10px;
       margin-top: 4px;
+      flex-wrap: wrap;
     }
 
     .weather-temp {
@@ -398,6 +443,7 @@
       background: var(--bg-subtle);
       color: var(--text-secondary);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .rain-chip.alert {
@@ -409,12 +455,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tomorrow-info {
+      min-width: 0;
+      flex: 1;
     }
 
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 16px;
     }
 
@@ -428,11 +481,12 @@
     .cal-nav {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .weekdays {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       text-align: center;
       font-size: 11px;
       font-weight: 600;
@@ -442,19 +496,20 @@
 
     .days-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
     }
 
     .day-cell {
       aspect-ratio: 1 / 1.08;
-      border-radius: 12px;
+      min-width: 0;
+      border-radius: 11px;
       border: 1px solid transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       position: relative;
@@ -517,7 +572,7 @@
     .legend-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px 14px;
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border-hairline);
@@ -535,11 +590,12 @@
       width: 10px;
       height: 10px;
       border-radius: 3px;
+      flex-shrink: 0;
     }
 
     .stat-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -549,10 +605,11 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg);
       padding: 16px;
+      min-width: 0;
     }
 
     .stat-num {
-      font-size: 24px;
+      font-size: clamp(20px, 5.5vw, 24px);
       font-weight: 700;
       letter-spacing: -0.03em;
       margin-top: 6px;
@@ -562,6 +619,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 13px 0;
       border-bottom: 1px solid var(--border-hairline);
       cursor: pointer;
@@ -574,7 +632,8 @@
 
     .btn {
       width: 100%;
-      height: 46px;
+      min-height: 46px;
+      padding: 10px 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-hairline);
       background: var(--bg-surface);
@@ -587,6 +646,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      text-align: center;
       transition: opacity 0.15s ease, transform 0.1s ease;
     }
 
@@ -613,18 +673,19 @@
 
     .weekday-pills {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
       margin-top: 12px;
     }
 
     .wk-pill {
       height: 38px;
+      min-width: 0;
       border-radius: 10px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-subtle);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -638,7 +699,7 @@
     .scale-option-card {
       width: 100%;
       text-align: left;
-      padding: 16px;
+      padding: 15px 16px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-hairline);
       background: var(--bg-subtle);
@@ -648,6 +709,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
     }
 
@@ -668,6 +730,8 @@
       background: var(--bg-surface);
       color: var(--text-secondary);
       border: 1px solid var(--border-hairline);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .scale-option-card.active .scale-badge {
@@ -684,14 +748,14 @@
       z-index: 50;
       background: var(--bg-surface);
       border-top: 1px solid var(--border-hairline);
-      padding: 8px 16px calc(var(--safe-bottom) + 8px);
+      padding: 8px 12px calc(var(--safe-bottom) + 8px);
     }
 
     .bottom-nav-inner {
       max-width: 480px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
     }
 
@@ -737,7 +801,7 @@
       background: var(--bg-surface);
       border-top-left-radius: 24px;
       border-top-right-radius: 24px;
-      padding: 12px 20px calc(var(--safe-bottom) + 24px);
+      padding: 12px 18px calc(var(--safe-bottom) + 24px);
       border-top: 1px solid var(--border-hairline);
       max-height: 90dvh;
       overflow-y: auto;
@@ -771,16 +835,17 @@
 
     .seg-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
     .seg-grid.three {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .seg-btn {
-      padding: 10px 8px;
+      padding: 10px 6px;
+      min-width: 0;
       border-radius: 11px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-subtle);
@@ -789,6 +854,9 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .seg-btn.active {
@@ -799,13 +867,27 @@
 
     .extra-inputs {
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8px;
       align-items: center;
     }
 
+    .extra-inputs .quick-day-btn {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 400px) {
+      .extra-inputs {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      }
+      .extra-inputs .quick-day-btn {
+        grid-column: auto;
+      }
+    }
+
     .input-box {
       width: 100%;
+      min-width: 0;
       height: 42px;
       border-radius: 11px;
       border: 1px solid var(--border-hairline);
@@ -858,6 +940,8 @@
       border-radius: 99px;
       font-size: 13px;
       font-weight: 600;
+      max-width: calc(100vw - 32px);
+      text-align: center;
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
@@ -912,27 +996,27 @@
       <section id="view-today" class="view active">
         <div class="card hero-card">
           <div class="hero-date-row">
-            <span id="today-date-label" class="eyebrow">Sexta, 4 de dezembro</span>
-            <span id="today-status-tag" class="status-tag work">Trabalho</span>
+            <span id="today-date-label" class="eyebrow">Sábado, 5 de dezembro</span>
+            <span id="today-status-tag" class="status-tag pending">Aguardando</span>
           </div>
-          <h1 id="today-headline" class="hero-headline">Você trabalha hoje</h1>
-          <p id="today-sub" class="hero-sub">Expediente regular registrado na escala.</p>
+          <h1 id="today-headline" class="hero-headline">Escala disponível a partir do dia 14/12</h1>
+          <p id="today-sub" class="hero-sub">Os turnos e folgas passam a valer em 14 de dezembro de 2026.</p>
 
           <div class="hero-meta-grid">
             <div class="meta-cell">
               <div class="meta-label">Modalidade</div>
-              <div id="today-mode" class="meta-val">Home Office</div>
+              <div id="today-mode" class="meta-val">Inicia em 14/12</div>
             </div>
             <div class="meta-cell">
               <div class="meta-label">Próxima folga</div>
-              <div id="next-off-label" class="meta-val mono">—</div>
+              <div id="next-off-label" class="meta-val mono">Disponível em 14/12</div>
             </div>
           </div>
         </div>
 
         <div class="card">
           <div class="weather-row">
-            <div>
+            <div class="weather-info">
               <div id="weather-city" class="eyebrow">São Paulo • Previsão</div>
               <div class="weather-main">
                 <span id="weather-temp" class="weather-temp mono">--°</span>
@@ -945,10 +1029,10 @@
 
         <div class="card">
           <div class="tomorrow-row">
-            <div>
+            <div class="tomorrow-info">
               <div class="eyebrow">Amanhã</div>
-              <div id="tomorrow-summary" style="font-size: 15px; font-weight: 600; margin-top: 4px;">—</div>
-              <div id="tomorrow-mode" style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">—</div>
+              <div id="tomorrow-summary" style="font-size: 15px; font-weight: 600; margin-top: 4px;">Disponível a partir do dia 14/12</div>
+              <div id="tomorrow-mode" style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">Aguardando início do ciclo</div>
             </div>
             <button id="edit-today-btn" class="icon-btn" aria-label="Editar dia de hoje">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1031,7 +1115,7 @@
 
         <div class="card">
           <div class="eyebrow">Dias Presenciais (Vila Leopoldina)</div>
-          <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Selecione seus dias fixos no escritório. Os demais dias úteis aparecem como Home Office.</p>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Selecione seus dias fixos no escritório. Finais de semana, feriados e o período de 25/12 a 03/01 são sempre Home Office.</p>
           <div id="office-days-pills" class="weekday-pills"></div>
         </div>
 
@@ -1109,7 +1193,7 @@
         <button type="button" class="scale-option-card" data-onboard-scale="3">
           <div>
             <div style="font-size: 15px; font-weight: 700;">Escala 3</div>
-            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Ciclo 2026–2027 completo</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Início em 14/12/2026</div>
           </div>
           <span class="scale-badge">Disponível</span>
         </button>
@@ -1122,7 +1206,7 @@
   <div id="day-modal" class="modal-backdrop">
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
         <h3 id="modal-date-title" style="font-size: 18px; font-weight: 700;">14 de Dezembro de 2026</h3>
         <button id="close-modal" class="icon-btn" aria-label="Fechar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -1176,6 +1260,8 @@
   </div>
 
   <script>
+    const SCALE_START_STR = "2026-12-14";
+
     const SCHEDULES_DB = {
       "1": {
         label: "Escala 1",
@@ -1288,8 +1374,23 @@
       return new Date(now.getFullYear(), now.getMonth(), now.getDate());
     }
 
+    function isGlobalHomeOfficeDate(dateStr, dateObj, baseStatus) {
+      const dow = dateObj.getDay();
+      const month = dateObj.getMonth() + 1;
+      const day = dateObj.getDate();
+
+      if (dow === 0 || dow === 6) return true;
+      if (baseStatus === "holiday" || Boolean(HOLIDAY_NAMES[dateStr])) return true;
+      if ((month === 12 && day >= 25) || (month === 1 && day <= 3)) return true;
+
+      return false;
+    }
+
     function getBaseDayInfo(dateStr) {
-      if (dateStr < "2026-12-14" || dateStr > "2027-12-31") {
+      if (dateStr < SCALE_START_STR) {
+        return { status: "outside", label: "Escala disponível a partir de 14/12/2026" };
+      }
+      if (dateStr > "2027-12-31") {
         return { status: "outside", label: "Fora do ciclo" };
       }
       const scaleObj = SCHEDULES_DB[getActiveScaleId()];
@@ -1320,12 +1421,18 @@
       const dateObj = parseDateStr(dateStr);
       const dow = dateObj.getDay();
 
-      let mode = ov.mode || "auto";
+      const mode = ov.mode || "auto";
       let resolvedMode = "—";
       if (status === "work" || status === "optional") {
-        if (mode === "office") resolvedMode = "Presencial • Vila Leopoldina";
-        else if (mode === "home") resolvedMode = "Home Office";
-        else resolvedMode = state.officeWeekdays.includes(dow) ? "Presencial • Vila Leopoldina" : "Home Office";
+        if (mode === "office") {
+          resolvedMode = "Presencial • Vila Leopoldina";
+        } else if (mode === "home") {
+          resolvedMode = "Home Office";
+        } else if (isGlobalHomeOfficeDate(dateStr, dateObj, base.status)) {
+          resolvedMode = "Home Office";
+        } else {
+          resolvedMode = state.officeWeekdays.includes(dow) ? "Presencial • Vila Leopoldina" : "Home Office";
+        }
       }
 
       return {
@@ -1374,6 +1481,8 @@
       const today = getActiveToday();
       const todayStr = toDateStr(today);
       const data = getDayData(todayStr);
+      const isBeforeStart = todayStr < SCALE_START_STR;
+      const hasScaleMonths = Object.keys(SCHEDULES_DB[getActiveScaleId()].months).length > 0;
 
       const weekdayName = WEEKDAYS_SHORT[today.getDay()];
       document.getElementById("today-date-label").textContent = `${weekdayName}, ${today.getDate()} de ${MONTHS_PT[today.getMonth()].toLowerCase()} de ${today.getFullYear()}`;
@@ -1403,36 +1512,51 @@
         tag.textContent = "Facultativo";
         headline.textContent = "Ponto facultativo hoje";
         sub.textContent = HOLIDAY_NAMES[todayStr] || "Consulte o alinhamento da operação.";
+      } else if (isBeforeStart) {
+        tag.classList.add("pending");
+        tag.textContent = "Inicia em 14/12";
+        headline.textContent = "Escala disponível a partir do dia 14/12";
+        const startObj = parseDateStr(SCALE_START_STR);
+        const diffDays = Math.round((startObj - today) / 86400000);
+        sub.textContent = diffDays === 1
+          ? "Sua escala começa amanhã, 14 de dezembro de 2026."
+          : `Faltam ${diffDays} dias para o início da escala (14/12/2026).`;
       } else {
-        tag.classList.add("work");
+        tag.classList.add("pending");
         tag.textContent = `Escala ${getActiveScaleId()}`;
-        headline.textContent = Object.keys(SCHEDULES_DB[getActiveScaleId()].months).length === 0
+        headline.textContent = !hasScaleMonths
           ? `Escala ${getActiveScaleId()} aguardando dados`
-          : "Aguardando início da escala";
-        sub.textContent = Object.keys(SCHEDULES_DB[getActiveScaleId()].months).length === 0
+          : "Fora do período mapeado";
+        sub.textContent = !hasScaleMonths
           ? "Os dias desta turma ainda serão carregados ou você pode lançar manualmente."
-          : "O ciclo mapeado inicia em 14 de dezembro de 2026.";
+          : "Consulte o calendário para visualizar os meses disponíveis.";
       }
 
-      document.getElementById("today-mode").textContent = data.resolvedMode;
+      if (isBeforeStart && data.status === "outside") {
+        document.getElementById("today-mode").textContent = "Inicia em 14/12";
+        document.getElementById("next-off-label").textContent = "Disponível em 14/12";
+      } else {
+        document.getElementById("today-mode").textContent = data.resolvedMode;
 
-      let cursor = new Date(today);
-      cursor.setDate(cursor.getDate() + 1);
-      let nextOffText = "—";
-      for (let i = 1; i <= 45; i++) {
-        const s = toDateStr(cursor);
-        const info = getDayData(s);
-        if (info.status === "off" || info.status === "holiday") {
-          nextOffText = i === 1 ? "Amanhã" : `Em ${i} dias (${cursor.getDate()}/${pad(cursor.getMonth() + 1)})`;
-          break;
-        }
+        const cursor = new Date(today);
         cursor.setDate(cursor.getDate() + 1);
+        let nextOffText = "—";
+        for (let i = 1; i <= 45; i++) {
+          const s = toDateStr(cursor);
+          const info = getDayData(s);
+          if (info.status === "off" || info.status === "holiday") {
+            nextOffText = i === 1 ? "Amanhã" : `Em ${i} dias (${cursor.getDate()}/${pad(cursor.getMonth() + 1)})`;
+            break;
+          }
+          cursor.setDate(cursor.getDate() + 1);
+        }
+        document.getElementById("next-off-label").textContent = nextOffText;
       }
-      document.getElementById("next-off-label").textContent = nextOffText;
 
       const tmr = new Date(today);
       tmr.setDate(tmr.getDate() + 1);
-      const tmrData = getDayData(toDateStr(tmr));
+      const tmrStr = toDateStr(tmr);
+      const tmrData = getDayData(tmrStr);
       const mapLabel = {
         work: "Dia de trabalho",
         off: "Dia de folga",
@@ -1440,8 +1564,14 @@
         optional: "Ponto facultativo",
         outside: "Fora do ciclo"
       };
-      document.getElementById("tomorrow-summary").textContent = `${mapLabel[tmrData.status]} (${tmr.getDate()}/${pad(tmr.getMonth() + 1)})`;
-      document.getElementById("tomorrow-mode").textContent = tmrData.resolvedMode !== "—" ? tmrData.resolvedMode : "Sem expediente previsto";
+
+      if (tmrStr < SCALE_START_STR && tmrData.status === "outside") {
+        document.getElementById("tomorrow-summary").textContent = "Disponível a partir do dia 14/12";
+        document.getElementById("tomorrow-mode").textContent = "Início da escala em 14 de dezembro";
+      } else {
+        document.getElementById("tomorrow-summary").textContent = `${mapLabel[tmrData.status]} (${tmr.getDate()}/${pad(tmr.getMonth() + 1)})`;
+        document.getElementById("tomorrow-mode").textContent = tmrData.resolvedMode !== "—" ? tmrData.resolvedMode : "Sem expediente previsto";
+      }
     }
 
     function renderCalendar() {
@@ -1499,7 +1629,7 @@
       let offCount = 0;
       const extraEntries = [];
 
-      let cur = new Date(2026, 11, 14);
+      const cur = new Date(2026, 11, 14);
       const end = new Date(2027, 11, 31);
       while (cur <= end) {
         const s = toDateStr(cur);
@@ -1535,11 +1665,11 @@
         const row = document.createElement("div");
         row.className = "extra-item";
         row.innerHTML = `
-          <div>
+          <div style="min-width: 0; flex: 1;">
             <div style="font-size: 14px; font-weight: 600;">${d.getDate()} de ${MONTHS_PT[d.getMonth()]} ${d.getFullYear()}</div>
-            <div style="font-size: 12px; color: var(--text-secondary);">${item.note || "Hora extra registrada"}</div>
+            <div style="font-size: 12px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.note || "Hora extra registrada"}</div>
           </div>
-          <div class="mono" style="font-size: 14px; font-weight: 700; color: var(--brand-text);">+${pad(eh)}h${pad(em)}</div>
+          <div class="mono" style="font-size: 14px; font-weight: 700; color: var(--brand-text); flex-shrink: 0;">+${pad(eh)}h${pad(em)}</div>
         `;
         row.addEventListener("click", () => openDayModal(item.dateStr));
         list.appendChild(row);
@@ -1672,7 +1802,7 @@
         "CALSCALE:GREGORIAN"
       ];
 
-      let cur = new Date(2026, 11, 14);
+      const cur = new Date(2026, 11, 14);
       const end = new Date(2027, 11, 31);
       while (cur <= end) {
         const s = toDateStr(cur);
@@ -1911,10 +2041,12 @@
       if (perm === "granted") {
         const tmr = new Date(getActiveToday());
         tmr.setDate(tmr.getDate() + 1);
-        const info = getDayData(toDateStr(tmr));
-        new Notification("PicPay • Escala Relato", {
-          body: `Amanhã: ${info.status === "work" ? info.resolvedMode : "Dia de folga"}`
-        });
+        const tmrStr = toDateStr(tmr);
+        const info = getDayData(tmrStr);
+        const bodyText = tmrStr < SCALE_START_STR && info.status === "outside"
+          ? "Escala disponível a partir do dia 14/12."
+          : `Amanhã: ${info.status === "work" ? info.resolvedMode : "Dia de folga"}`;
+        new Notification("PicPay • Escala Relato", { body: bodyText });
         showToast("Lembretes ativados");
       } else {
         showToast("Permissão negada no navegador");
