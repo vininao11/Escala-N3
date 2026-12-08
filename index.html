@@ -203,7 +203,7 @@
       display: none;
       flex-direction: column;
       justify-content: center;
-      padding: calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 24px);
+      padding: calc(var(--safe-top) + 18px) 18px calc(var(--safe-bottom) + 22px);
       overflow-y: auto;
     }
 
@@ -213,8 +213,8 @@
 
     .auth-box {
       width: 100%;
-      max-width: 400px;
-      margin: 0 auto;
+      max-width: 420px;
+      margin: auto;
     }
 
     .n3-badge-sm {
@@ -793,7 +793,7 @@
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 5px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .wk-pill {
@@ -1108,22 +1108,62 @@
   <div id="login-screen" class="auth-screen">
     <div class="auth-box">
       <div class="card">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
           <div class="n3-badge-sm">N<em>3</em></div>
           <div>
             <div style="font-size: 17px; font-weight: 800; letter-spacing: -0.02em;">PicPay - time de relato</div>
-            <div style="font-size: 12px; color: var(--text-secondary);">Acesso à escala e gestão N3</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Escala operacional e gestão N3</div>
           </div>
         </div>
 
-        <label class="field-label" style="margin-top: 0;">E-mail corporativo</label>
-        <input type="email" id="login-email" class="input-box" placeholder="nome.sobrenome@picpay.com" autocomplete="email" />
+        <div class="seg-grid" style="margin-bottom: 14px;">
+          <button type="button" class="seg-btn active" data-auth-tab="analyst">Sou Analista</button>
+          <button type="button" class="seg-btn" data-auth-tab="supervisor">Sou Supervisor</button>
+        </div>
 
-        <label class="field-label">Senha</label>
-        <input type="password" id="login-password" class="input-box" placeholder="••••••" autocomplete="current-password" />
+        <div id="auth-analyst-panel">
+          <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px;">
+            Preencha seus dados uma única vez para visualizar sua escala e sincronizar ocorrências com a supervisão.
+          </p>
 
-        <div style="margin-top: 16px;">
-          <button type="button" id="login-submit-btn" class="btn btn-primary">Entrar</button>
+          <label class="field-label" style="margin-top: 0;">Nome completo</label>
+          <input type="text" id="reg-analyst-name" class="input-box" placeholder="Ex: Vinícius Lima Borges" autocomplete="name" />
+
+          <label class="field-label">E-mail corporativo</label>
+          <input type="email" id="reg-analyst-email" class="input-box" placeholder="nome.sobrenome@picpay.com" autocomplete="email" />
+
+          <label class="field-label">Supervisor responsável</label>
+          <select id="reg-analyst-sup" class="input-box"></select>
+
+          <label class="field-label">Turma na escala</label>
+          <div id="reg-scale-grid" class="seg-grid three">
+            <button type="button" class="seg-btn" data-reg-scale="1">Escala 1</button>
+            <button type="button" class="seg-btn" data-reg-scale="2">Escala 2</button>
+            <button type="button" class="seg-btn active" data-reg-scale="3">Escala 3</button>
+          </div>
+
+          <label class="field-label">Dias presenciais na semana (Vila Leopoldina)</label>
+          <div id="reg-office-pills" class="weekday-pills"></div>
+
+          <div style="margin-top: 16px;">
+            <button type="button" id="analyst-enter-btn" class="btn btn-primary">Acessar Minha Escala</button>
+          </div>
+        </div>
+
+        <div id="auth-supervisor-panel" style="display: none;">
+          <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px;">
+            Acesso restrito para supervisores cadastrados na planilha.
+          </p>
+
+          <label class="field-label" style="margin-top: 0;">E-mail do supervisor</label>
+          <input type="email" id="login-email" class="input-box" placeholder="nome.sobrenome@picpay.com" autocomplete="email" />
+
+          <label class="field-label">Senha</label>
+          <input type="password" id="login-password" class="input-box" placeholder="••••••" autocomplete="current-password" />
+
+          <div style="margin-top: 16px;">
+            <button type="button" id="login-submit-btn" class="btn btn-primary">Entrar como Supervisor</button>
+          </div>
         </div>
 
         <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-hairline);">
@@ -1131,7 +1171,7 @@
           <div id="api-setup-drawer" style="display: none; margin-top: 10px;">
             <label class="field-label" style="margin-top: 0;">URL do Web App (Google Apps Script)</label>
             <input type="url" id="login-api-url" class="input-box mono" placeholder="https://script.google.com/macros/s/.../exec" style="font-size: 12px;" />
-            <button type="button" id="save-login-api-btn" class="btn btn-sm" style="width: 100%; margin-top: 8px;">Salvar Conexão</button>
+            <button type="button" id="save-login-api-btn" class="btn btn-sm" style="width: 100%; margin-top: 8px;">Salvar e Carregar Dados</button>
           </div>
         </div>
       </div>
@@ -1141,7 +1181,7 @@
   <div id="first-access-screen" class="auth-screen">
     <div class="auth-box">
       <div class="card">
-        <div class="eyebrow" style="margin-bottom: 6px;">Primeiro Acesso</div>
+        <div class="eyebrow" style="margin-bottom: 6px;">Primeiro Acesso • Supervisão</div>
         <h2 style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px;">Cadastre sua nova senha</h2>
         <p id="first-access-user-label" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">Por segurança, substitua a senha provisória antes de continuar.</p>
 
@@ -1356,6 +1396,12 @@
       </section>
 
       <section id="view-settings" class="view">
+        <div class="card" id="settings-analyst-profile-card">
+          <div class="eyebrow" style="margin-bottom: 6px;">Dados do Analista</div>
+          <div id="settings-profile-summary" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 10px;"></div>
+          <button type="button" id="edit-analyst-profile-btn" class="btn btn-subtle btn-sm" style="width: 100%;">Editar Nome, E-mail ou Supervisor</button>
+        </div>
+
         <div class="card">
           <div class="eyebrow">Turma Padrão na Escala</div>
           <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Alterne entre as escalas do time de relato.</p>
@@ -1384,7 +1430,7 @@
           <div class="btn-stack">
             <button id="export-ics-btn" class="btn">Exportar para Agenda (.ics)</button>
             <button id="share-wa-btn" class="btn btn-subtle">Compartilhar Folgas no WhatsApp</button>
-            <button id="logout-btn" class="btn btn-danger">Sair da Conta</button>
+            <button id="logout-btn" class="btn btn-danger">Trocar Perfil / Sair</button>
           </div>
         </div>
 
@@ -1575,6 +1621,12 @@
       }
     };
 
+    const DEFAULT_SUPERVISORS_LIST = [
+      { id: "USR-001", nome: "Ana Queiroz", email: "ana.queiroz@picpay.com", senha: "12345" },
+      { id: "USR-003", nome: "Kelvin Lima", email: "kelvin.lima@picpay.com", senha: "12345" },
+      { id: "USR-004", nome: "Amanda Ferreira", email: "amanda.ferreira@picpay.com", senha: "12345" }
+    ];
+
     const LOCAL_USERS_FALLBACK = {
       "ana.queiroz@picpay.com": {
         id: "USR-001",
@@ -1582,7 +1634,33 @@
         email: "ana.queiroz@picpay.com",
         senha: "12345",
         perfil: "Supervisor",
-        escalaPadrao: "3",
+        escalaPadrao: "Todas",
+        primeiroAcesso: true,
+        supervisorResponsavel: "",
+        statusColaborador: "Ativo",
+        dataDesligamento: "",
+        diasPresenciais: ""
+      },
+      "kelvin.lima@picpay.com": {
+        id: "USR-003",
+        nome: "Kelvin Lima",
+        email: "kelvin.lima@picpay.com",
+        senha: "12345",
+        perfil: "Supervisor",
+        escalaPadrao: "Todas",
+        primeiroAcesso: true,
+        supervisorResponsavel: "",
+        statusColaborador: "Ativo",
+        dataDesligamento: "",
+        diasPresenciais: ""
+      },
+      "amanda.ferreira@picpay.com": {
+        id: "USR-004",
+        nome: "Amanda Ferreira",
+        email: "amanda.ferreira@picpay.com",
+        senha: "12345",
+        perfil: "Supervisor",
+        escalaPadrao: "Todas",
         primeiroAcesso: true,
         supervisorResponsavel: "",
         statusColaborador: "Ativo",
@@ -1593,7 +1671,7 @@
         id: "USR-002",
         nome: "Vinícius Lima Borges",
         email: "vinicius.borges@picpay.com",
-        senha: "12345",
+        senha: "",
         perfil: "Analista",
         escalaPadrao: "3",
         primeiroAcesso: false,
@@ -1621,7 +1699,7 @@
       "2027-12-25": "Natal"
     };
 
-    const STORAGE_KEY = "picpay_escala_n3_v6";
+    const STORAGE_KEY = "picpay_escala_n3_v7";
     const WEEKDAYS_SHORT = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
     const MONTHS_PT = [
       "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
@@ -1630,6 +1708,7 @@
 
     let state = loadState();
     let scalesDB = JSON.parse(JSON.stringify(DEFAULT_SCALES_DB));
+    let supervisorsDB = state.localSupervisors || DEFAULT_SUPERVISORS_LIST.map(s => ({ nome: s.nome, email: s.email }));
     let occurrencesDB = state.localOccurrences || [];
     let adminAdjustmentsDB = state.localAdminAdjustments || [];
     let analystsDB = state.localAnalysts || [LOCAL_USERS_FALLBACK["vinicius.borges@picpay.com"]];
@@ -1647,6 +1726,8 @@
     let supDraftTurma = "3";
     let supDraftStatus = "work";
     let supDraftMode = "auto";
+    let regDraftScale = "3";
+    let regDraftOfficeDays = [2, 4];
 
     function loadState() {
       try {
@@ -1657,6 +1738,7 @@
           if (!parsed.localPasswords) parsed.localPasswords = {};
           if (!parsed.localOccurrences) parsed.localOccurrences = [];
           if (!parsed.localAdminAdjustments) parsed.localAdminAdjustments = [];
+          if (!parsed.localSupervisors) parsed.localSupervisors = DEFAULT_SUPERVISORS_LIST.map(s => ({ nome: s.nome, email: s.email }));
           return parsed;
         }
       } catch (e) {}
@@ -1670,6 +1752,7 @@
         localPasswords: {},
         localOccurrences: [],
         localAdminAdjustments: [],
+        localSupervisors: DEFAULT_SUPERVISORS_LIST.map(s => ({ nome: s.nome, email: s.email })),
         localAnalysts: [LOCAL_USERS_FALLBACK["vinicius.borges@picpay.com"]]
       };
     }
@@ -1678,6 +1761,7 @@
       state.localOccurrences = occurrencesDB;
       state.localAdminAdjustments = adminAdjustmentsDB;
       state.localAnalysts = analystsDB;
+      state.localSupervisors = supervisorsDB;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
@@ -1743,6 +1827,52 @@
       const isDark = state.theme === "dark";
       document.documentElement.classList.toggle("dark", isDark);
       document.getElementById("meta-theme-color").setAttribute("content", isDark ? "#0B0E0C" : "#082316");
+    }
+
+    function renderSupervisorDropdown() {
+      const sel = document.getElementById("reg-analyst-sup");
+      if (!sel) return;
+      const merged = [];
+      const seen = {};
+      DEFAULT_SUPERVISORS_LIST.forEach(s => {
+        if (!seen[s.email]) {
+          seen[s.email] = true;
+          merged.push({ nome: s.nome, email: s.email });
+        }
+      });
+      supervisorsDB.forEach(s => {
+        const em = String(s.email || "").trim().toLowerCase();
+        if (em && !seen[em]) {
+          seen[em] = true;
+          merged.push({ nome: s.nome, email: em });
+        }
+      });
+
+      const currentVal = sel.value || (state.currentUser && state.currentUser.supervisorResponsavel) || "";
+      sel.innerHTML = `<option value="">Selecione seu supervisor...</option>` + merged.map(s =>
+        `<option value="${s.email}" ${s.email === currentVal ? "selected" : ""}>${s.nome}</option>`
+      ).join("");
+    }
+
+    function renderRegOfficePills() {
+      const container = document.getElementById("reg-office-pills");
+      if (!container) return;
+      container.innerHTML = "";
+      WEEKDAYS_SHORT.forEach((name, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wk-pill" + (regDraftOfficeDays.includes(idx) ? " active" : "");
+        btn.textContent = name;
+        btn.addEventListener("click", () => {
+          if (regDraftOfficeDays.includes(idx)) {
+            regDraftOfficeDays = regDraftOfficeDays.filter(d => d !== idx);
+          } else {
+            regDraftOfficeDays.push(idx);
+          }
+          renderRegOfficePills();
+        });
+        container.appendChild(btn);
+      });
     }
 
     function isGlobalHomeOfficeDate(dateStr, dateObj, baseStatus) {
@@ -1940,11 +2070,13 @@
 
       if (!state.currentUser) {
         document.getElementById("login-api-url").value = state.apiUrl || "";
+        renderSupervisorDropdown();
+        renderRegOfficePills();
         loginEl.classList.add("open");
         return false;
       }
 
-      if (state.currentUser.primeiroAcesso) {
+      if (isSupervisorUser() && state.currentUser.primeiroAcesso) {
         document.getElementById("first-access-user-label").textContent =
           `Olá, ${state.currentUser.nome}. Cadastre sua senha definitiva para continuar.`;
         firstEl.classList.add("open");
@@ -1952,6 +2084,19 @@
       }
 
       return true;
+    }
+
+    async function fetchPublicDirectory() {
+      if (!state.apiUrl) return;
+      const resp = await callApi({ action: "getPublicData" });
+      if (resp && resp.ok) {
+        if (resp.scales) scalesDB = resp.scales;
+        if (Array.isArray(resp.supervisors) && resp.supervisors.length) {
+          supervisorsDB = resp.supervisors;
+        }
+        saveState();
+        renderSupervisorDropdown();
+      }
     }
 
     async function syncFromSheet(silent) {
@@ -1966,6 +2111,7 @@
         if (Array.isArray(resp.occurrences)) occurrencesDB = resp.occurrences;
         if (Array.isArray(resp.adminAdjustments)) adminAdjustmentsDB = resp.adminAdjustments;
         if (Array.isArray(resp.analysts) && resp.analysts.length) analystsDB = resp.analysts;
+        if (Array.isArray(resp.supervisors) && resp.supervisors.length) supervisorsDB = resp.supervisors;
 
         if (resp.selfUser) {
           if (resp.selfUser.statusColaborador === "Demitido" && resp.selfUser.dataDesligamento && toDateStr(getActiveToday()) >= resp.selfUser.dataDesligamento) {
@@ -1978,6 +2124,9 @@
           if (resp.selfUser.escalaPadrao && resp.selfUser.escalaPadrao !== "Todas") {
             state.selectedScale = resp.selfUser.escalaPadrao;
             state.currentUser.escalaPadrao = resp.selfUser.escalaPadrao;
+          }
+          if (resp.selfUser.supervisorResponsavel) {
+            state.currentUser.supervisorResponsavel = resp.selfUser.supervisorResponsavel;
           }
         }
 
@@ -2026,6 +2175,17 @@
         btn.classList.toggle("active", btn.dataset.scaleSelect === scaleId);
       });
 
+      const analystProfileCard = document.getElementById("settings-analyst-profile-card");
+      if (analystProfileCard) {
+        analystProfileCard.style.display = (!isSup && user) ? "block" : "none";
+        if (!isSup && user) {
+          const supObj = supervisorsDB.find(s => s.email === user.supervisorResponsavel);
+          const supName = supObj ? supObj.nome : (user.supervisorResponsavel || "Não definido");
+          document.getElementById("settings-profile-summary").innerHTML =
+            `<strong>${user.nome}</strong> • ${user.email}<br/>Supervisor(a): <strong>${supName}</strong>`;
+        }
+      }
+
       document.getElementById("analyst-today-block").style.display = isSup ? "none" : "block";
       document.getElementById("analyst-tomorrow-card").style.display = isSup ? "none" : "block";
       document.getElementById("supervisor-today-block").style.display = isSup ? "block" : "none";
@@ -2066,7 +2226,7 @@
       const supEmail = state.currentUser ? state.currentUser.email : "";
       let visibleAnalysts = analystsDB.filter(a => {
         if (teamScope === "mine") {
-          return !a.supervisorResponsavel || a.supervisorResponsavel === supEmail;
+          return a.supervisorResponsavel === supEmail;
         }
         return true;
       });
@@ -2119,7 +2279,7 @@
       });
 
       if (activeHeadcount === 0) {
-        listEl.innerHTML = `<p style="font-size: 13px; color: var(--text-secondary); padding: 8px 0;">Nenhum analista ativo encontrado neste filtro.</p>`;
+        listEl.innerHTML = `<p style="font-size: 13px; color: var(--text-secondary); padding: 8px 0;">Nenhum analista vinculado neste filtro.</p>`;
       }
 
       document.getElementById("sup-avail-headline").textContent =
@@ -2694,14 +2854,128 @@ ${listText}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     }
 
+    document.querySelectorAll("[data-auth-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.authTab;
+        document.querySelectorAll("[data-auth-tab]").forEach(b => {
+          b.classList.toggle("active", b.dataset.authTab === tab);
+        });
+        document.getElementById("auth-analyst-panel").style.display = tab === "analyst" ? "block" : "none";
+        document.getElementById("auth-supervisor-panel").style.display = tab === "supervisor" ? "block" : "none";
+      });
+    });
+
+    document.querySelectorAll("[data-reg-scale]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        regDraftScale = btn.dataset.regScale;
+        document.querySelectorAll("[data-reg-scale]").forEach(b => {
+          b.classList.toggle("active", b.dataset.regScale === regDraftScale);
+        });
+      });
+    });
+
+    document.getElementById("analyst-enter-btn").addEventListener("click", async () => {
+      const nome = document.getElementById("reg-analyst-name").value.trim();
+      const email = document.getElementById("reg-analyst-email").value.trim().toLowerCase();
+      const supervisorEmail = document.getElementById("reg-analyst-sup").value;
+
+      if (!nome) {
+        showToast("Informe seu nome completo");
+        return;
+      }
+      if (!email || !email.includes("@")) {
+        showToast("Informe seu e-mail corporativo");
+        return;
+      }
+      if (!supervisorEmail) {
+        showToast("Selecione seu supervisor");
+        return;
+      }
+
+      const btn = document.getElementById("analyst-enter-btn");
+      btn.textContent = "Configurando...";
+      btn.disabled = true;
+
+      const diasPresenciaisStr = regDraftOfficeDays.join(",");
+      let analystProfile = {
+        id: "USR-" + String(Date.now()).slice(-5),
+        nome,
+        email,
+        perfil: "Analista",
+        escalaPadrao: regDraftScale,
+        primeiroAcesso: false,
+        supervisorResponsavel: supervisorEmail,
+        statusColaborador: "Ativo",
+        dataDesligamento: "",
+        diasPresenciais: diasPresenciaisStr
+      };
+
+      if (state.apiUrl) {
+        const resp = await callApi({
+          action: "registerAnalyst",
+          nome,
+          email,
+          supervisorResponsavel: supervisorEmail,
+          escalaPadrao: regDraftScale,
+          diasPresenciais: diasPresenciaisStr
+        });
+        if (resp && resp.ok && resp.analyst) {
+          analystProfile = { ...analystProfile, ...resp.analyst };
+        }
+      }
+
+      const existingIdx = analystsDB.findIndex(a => a.email === email);
+      if (existingIdx >= 0) {
+        analystsDB[existingIdx] = { ...analystsDB[existingIdx], ...analystProfile };
+      } else {
+        analystsDB.push(analystProfile);
+      }
+
+      state.currentUser = analystProfile;
+      state.selectedScale = analystProfile.escalaPadrao;
+      state.officeWeekdays = regDraftOfficeDays.slice();
+      saveState();
+
+      btn.textContent = "Acessar Minha Escala";
+      btn.disabled = false;
+
+      if (checkAuthGate()) {
+        await syncFromSheet(true);
+        refreshAllViews();
+        showToast(`Bem-vindo(a), ${analystProfile.nome}`);
+      }
+    });
+
+    document.getElementById("edit-analyst-profile-btn").addEventListener("click", () => {
+      if (!state.currentUser || isSupervisorUser()) return;
+      document.getElementById("reg-analyst-name").value = state.currentUser.nome || "";
+      document.getElementById("reg-analyst-email").value = state.currentUser.email || "";
+      regDraftScale = state.selectedScale || "3";
+      regDraftOfficeDays = (state.officeWeekdays || [2, 4]).slice();
+
+      document.querySelectorAll("[data-auth-tab]").forEach(b => {
+        b.classList.toggle("active", b.dataset.authTab === "analyst");
+      });
+      document.getElementById("auth-analyst-panel").style.display = "block";
+      document.getElementById("auth-supervisor-panel").style.display = "none";
+      document.querySelectorAll("[data-reg-scale]").forEach(b => {
+        b.classList.toggle("active", b.dataset.regScale === regDraftScale);
+      });
+
+      state.currentUser = null;
+      saveState();
+      checkAuthGate();
+    });
+
     document.getElementById("toggle-api-setup-btn").addEventListener("click", () => {
       const box = document.getElementById("api-setup-drawer");
       box.style.display = box.style.display === "none" ? "block" : "none";
     });
 
-    document.getElementById("save-login-api-btn").addEventListener("click", () => {
+    document.getElementById("save-login-api-btn").addEventListener("click", async () => {
       state.apiUrl = document.getElementById("login-api-url").value.trim();
       saveState();
+      await fetchPublicDirectory();
       showToast("URL da planilha salva");
     });
 
@@ -2723,7 +2997,7 @@ ${listText}`;
         if (resp && resp.ok && resp.user) {
           authenticatedUser = resp.user;
         } else if (resp && !resp.ok) {
-          btn.textContent = "Entrar";
+          btn.textContent = "Entrar como Supervisor";
           btn.disabled = false;
           showToast(resp.error || "Falha no login");
           return;
@@ -2734,30 +3008,27 @@ ${listText}`;
         const localUser = LOCAL_USERS_FALLBACK[email];
         const savedOverride = state.localPasswords[email];
         const expectedPass = savedOverride ? savedOverride.senha : (localUser ? localUser.senha : null);
-        if (localUser && password === expectedPass) {
+        if (localUser && localUser.perfil === "Supervisor" && password === expectedPass) {
           authenticatedUser = {
             id: localUser.id,
             nome: localUser.nome,
             email: localUser.email,
-            perfil: localUser.perfil,
+            perfil: "Supervisor",
             escalaPadrao: localUser.escalaPadrao,
             primeiroAcesso: savedOverride ? false : localUser.primeiroAcesso
           };
         }
       }
 
-      btn.textContent = "Entrar";
+      btn.textContent = "Entrar como Supervisor";
       btn.disabled = false;
 
       if (!authenticatedUser) {
-        showToast("E-mail ou senha inválidos");
+        showToast("E-mail ou senha de supervisor inválidos");
         return;
       }
 
       state.currentUser = authenticatedUser;
-      if (authenticatedUser.escalaPadrao && authenticatedUser.escalaPadrao !== "Todas") {
-        state.selectedScale = authenticatedUser.escalaPadrao;
-      }
       saveState();
 
       if (checkAuthGate()) {
@@ -2925,9 +3196,22 @@ ${listText}`;
     });
 
     document.querySelectorAll("[data-scale-select]").forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const chosen = btn.dataset.scaleSelect;
         state.selectedScale = chosen;
+        if (state.currentUser && !isSupervisorUser()) {
+          state.currentUser.escalaPadrao = chosen;
+          if (state.apiUrl) {
+            await callApi({
+              action: "registerAnalyst",
+              nome: state.currentUser.nome,
+              email: state.currentUser.email,
+              supervisorResponsavel: state.currentUser.supervisorResponsavel,
+              escalaPadrao: chosen,
+              diasPresenciais: (state.officeWeekdays || [2, 4]).join(",")
+            });
+          }
+        }
         saveState();
         refreshAllViews();
         showToast(`Escala ${chosen} selecionada`);
@@ -3210,6 +3494,9 @@ ${listText}`;
       }
       refreshAllViews();
       fetchWeather();
+      if (state.apiUrl) {
+        await fetchPublicDirectory();
+      }
       if (state.currentUser && !state.currentUser.primeiroAcesso) {
         await syncFromSheet(true);
       }
