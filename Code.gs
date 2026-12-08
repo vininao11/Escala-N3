@@ -1,430 +1,568 @@
+const SHEET_NAMES = {
+  USERS: "Usuarios",
+  SCALES: "Escalas_Base",
+  OCCURRENCES: "Ocorrencias",
+  ADMIN_ADJUSTMENTS: "Ajustes_Escala_Admin"
+};
+
+const DEFAULT_SUPERVISORS = [
+  { id: "USR-001", nome: "Ana Queiroz", email: "ana.queiroz@picpay.com", senha: "12345" },
+  { id: "USR-003", nome: "Kelvin Lima", email: "kelvin.lima@picpay.com", senha: "12345" },
+  { id: "USR-004", nome: "Amanda Ferreira", email: "amanda.ferreira@picpay.com", senha: "12345" }
+];
+
 function doGet(e) {
-  return handleRequest(e, null);
+  return buildJsonResponse({
+    ok: true,
+    service: "PicPay - Escala Relato N3 API",
+    timestamp: new Date().toISOString()
+  });
 }
 
 function doPost(e) {
-  var body = null;
-  if (e && e.postData && e.postData.contents) {
-    try {
-      body = JSON.parse(e.postData.contents);
-    } catch (err) {
-      return jsonResponse({ ok: false, error: "JSON inválido" });
-    }
-  }
-  return handleRequest(e, body);
-}
-
-function handleRequest(e, body) {
-  var params = (e && e.parameter) ? e.parameter : {};
-  var action = (body && body.action) ? body.action : (params.action || "ping");
-
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (action === "ping") {
-      return jsonResponse({ ok: true, message: "PicPay Escala Relato N3 API ativa" });
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    const payload = JSON.parse(raw);
+    const action = String(payload.action || "").trim();
+
+    if (!action) {
+      return buildJsonResponse({ ok: false, error: "Ação não informada." });
     }
-    if (action === "login") {
-      return actionLogin(ss, body || params);
+
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    ensureDefaultSupervisors(ss);
+
+    switch (action) {
+      case "getPublicData":
+        return buildJsonResponse(actionGetPublicData(ss));
+      case "registerAnalyst":
+        return buildJsonResponse(actionRegisterAnalyst(ss, payload));
+      case "login":
+        return buildJsonResponse(actionLogin(ss, payload));
+      case "changePassword":
+        return buildJsonResponse(actionChangePassword(ss, payload));
+      case "getInitialData":
+        return buildJsonResponse(actionGetInitialData(ss, payload));
+      case "submitOccurrence":
+        return buildJsonResponse(actionSubmitOccurrence(ss, payload));
+      case "reviewOccurrence":
+        return buildJsonResponse(actionReviewOccurrence(ss, payload));
+      case "adminManageAnalyst":
+        return buildJsonResponse(actionAdminManageAnalyst(ss, payload));
+      default:
+        return buildJsonResponse({ ok: false, error: "Ação desconhecida: " + action });
     }
-    if (action === "changePassword") {
-      return actionChangePassword(ss, body || params);
-    }
-    if (action === "getInitialData") {
-      return actionGetInitialData(ss, body || params);
-    }
-    if (action === "submitOccurrence") {
-      return actionSubmitOccurrence(ss, body || params);
-    }
-    if (action === "reviewOccurrence") {
-      return actionReviewOccurrence(ss, body || params);
-    }
-    if (action === "adminManageAnalyst") {
-      return actionAdminManageAnalyst(ss, body || params);
-    }
-    return jsonResponse({ ok: false, error: "Ação desconhecida" });
   } catch (err) {
-    return jsonResponse({ ok: false, error: String(err) });
+    return buildJsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
   }
 }
 
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
+function buildJsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function getSheetData(sheet) {
-  var values = sheet.getDataRange().getValues();
-  if (values.length < 2) return [];
-  var headers = values[0].map(function(h) { return String(h).trim(); });
-  var rows = [];
-  for (var i = 1; i < values.length; i++) {
-    var rowObj = { _rowIndex: i + 1 };
-    for (var j = 0; j < headers.length; j++) {
-      rowObj[headers[j]] = values[i][j];
-    }
-    rows.push(rowObj);
+function getSheet(ss, name) {
+  const sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    throw new Error("Aba obrigatória não encontrada na planilha: " + name);
   }
-  return rows;
+  return sheet;
 }
 
 function formatDateCell(val) {
   if (!val) return "";
   if (Object.prototype.toString.call(val) === "[object Date]" && !isNaN(val.getTime())) {
-    var y = val.getFullYear();
-    var m = ("0" + (val.getMonth() + 1)).slice(-2);
-    var d = ("0" + val.getDate()).slice(-2);
-    return y + "-" + m + "-" + d;
+    const tz = Session.getScriptTimeZone() || "America/Sao_Paulo";
+    return Utilities.formatDate(val, tz, "yyyy-MM-dd");
   }
   return String(val).trim();
 }
 
-function getNowStamp() {
-  var now = new Date();
-  return now.getFullYear() + "-" +
-    ("0" + (now.getMonth() + 1)).slice(-2) + "-" +
-    ("0" + now.getDate()).slice(-2) + " " +
-    ("0" + now.getHours()).slice(-2) + ":" +
-    ("0" + now.getMinutes()).slice(-2);
+function parseIntList(str) {
+  if (!str) return [];
+  return String(str)
+    .split(",")
+    .map(function (s) { return parseInt(s.trim(), 10); })
+    .filter(function (n) { return !isNaN(n); });
 }
 
-function getTodayStr() {
-  var now = new Date();
-  return now.getFullYear() + "-" +
-    ("0" + (now.getMonth() + 1)).slice(-2) + "-" +
-    ("0" + now.getDate()).slice(-2);
+function ensureDefaultSupervisors(ss) {
+  const sheet = getSheet(ss, SHEET_NAMES.USERS);
+  const data = sheet.getDataRange().getValues();
+  const existingEmails = {};
+  for (let i = 1; i < data.length; i++) {
+    const em = String(data[i][2] || "").trim().toLowerCase();
+    if (em) existingEmails[em] = true;
+  }
+
+  DEFAULT_SUPERVISORS.forEach(function (sup) {
+    if (!existingEmails[sup.email]) {
+      sheet.appendRow([
+        sup.id,
+        sup.nome,
+        sup.email,
+        sup.senha,
+        "Supervisor",
+        "Todas",
+        "SIM",
+        "",
+        "Ativo",
+        "",
+        ""
+      ]);
+    }
+  });
+}
+
+function actionGetPublicData(ss) {
+  const users = getUsersList(ss);
+  const supervisors = users
+    .filter(function (u) {
+      return u.perfil === "Supervisor" && u.statusColaborador !== "Demitido";
+    })
+    .map(function (s) {
+      return { id: s.id, nome: s.nome, email: s.email };
+    });
+
+  return {
+    ok: true,
+    supervisors: supervisors,
+    scales: getScalesMap(ss)
+  };
+}
+
+function actionRegisterAnalyst(ss, payload) {
+  const nome = String(payload.nome || "").trim();
+  const email = String(payload.email || "").trim().toLowerCase();
+  const supervisorResponsavel = String(payload.supervisorResponsavel || "").trim().toLowerCase();
+  const escalaPadrao = String(payload.escalaPadrao || "3").trim();
+  const diasPresenciais = String(payload.diasPresenciais || "2,4").trim();
+
+  if (!nome || !email) {
+    return { ok: false, error: "Informe seu nome completo e e-mail." };
+  }
+
+  const sheet = getSheet(ss, SHEET_NAMES.USERS);
+  const data = sheet.getDataRange().getValues();
+
+  for (let i = 1; i < data.length; i++) {
+    const rowEmail = String(data[i][2] || "").trim().toLowerCase();
+    if (rowEmail === email) {
+      const perfil = String(data[i][4] || "Analista").trim();
+      if (perfil === "Supervisor") {
+        return { ok: false, error: "Este e-mail pertence a um supervisor. Use a aba Supervisor." };
+      }
+
+      const status = String(data[i][8] || "Ativo").trim();
+      const dataDesligamento = formatDateCell(data[i][9]);
+      const todayStr = formatDateCell(new Date());
+      if (status === "Demitido" && dataDesligamento && todayStr >= dataDesligamento) {
+        return { ok: false, error: "Cadastro desligado em " + dataDesligamento + ". Contate a supervisão." };
+      }
+
+      sheet.getRange(i + 1, 2).setValue(nome);
+      sheet.getRange(i + 1, 6).setValue(escalaPadrao);
+      sheet.getRange(i + 1, 8).setValue(supervisorResponsavel);
+      sheet.getRange(i + 1, 11).setValue(diasPresenciais);
+
+      return {
+        ok: true,
+        analyst: {
+          id: String(data[i][0] || "").trim(),
+          nome: nome,
+          email: email,
+          perfil: "Analista",
+          escalaPadrao: escalaPadrao,
+          primeiroAcesso: false,
+          supervisorResponsavel: supervisorResponsavel,
+          statusColaborador: status,
+          dataDesligamento: dataDesligamento,
+          diasPresenciais: diasPresenciais
+        }
+      };
+    }
+  }
+
+  const id = "USR-" + String(Date.now()).slice(-6);
+  sheet.appendRow([
+    id,
+    nome,
+    email,
+    "",
+    "Analista",
+    escalaPadrao,
+    "NÃO",
+    supervisorResponsavel,
+    "Ativo",
+    "",
+    diasPresenciais
+  ]);
+
+  return {
+    ok: true,
+    analyst: {
+      id: id,
+      nome: nome,
+      email: email,
+      perfil: "Analista",
+      escalaPadrao: escalaPadrao,
+      primeiroAcesso: false,
+      supervisorResponsavel: supervisorResponsavel,
+      statusColaborador: "Ativo",
+      dataDesligamento: "",
+      diasPresenciais: diasPresenciais
+    }
+  };
 }
 
 function actionLogin(ss, payload) {
-  var email = String(payload.email || "").trim().toLowerCase();
-  var password = String(payload.password || "").trim();
+  const email = String(payload.email || "").trim().toLowerCase();
+  const password = String(payload.password || "").trim();
+
   if (!email || !password) {
-    return jsonResponse({ ok: false, error: "Informe e-mail e senha." });
+    return { ok: false, error: "Informe e-mail e senha." };
   }
 
-  var sheet = ss.getSheetByName("Usuarios");
-  var users = getSheetData(sheet);
-  var todayStr = getTodayStr();
+  const usersSheet = getSheet(ss, SHEET_NAMES.USERS);
+  const data = usersSheet.getDataRange().getValues();
+  const todayStr = formatDateCell(new Date());
 
-  for (var i = 0; i < users.length; i++) {
-    var u = users[i];
-    var uEmail = String(u.Email || "").trim().toLowerCase();
-    var uPass = String(u.Senha || "").trim();
-    var ativo = String(u.Ativo || "SIM").trim().toUpperCase();
-    var statusColab = String(u.Status_Colaborador || "Ativo").trim();
-    var dataDeslig = formatDateCell(u.Data_Desligamento);
+  for (let i = 1; i < data.length; i++) {
+    const rowEmail = String(data[i][2] || "").trim().toLowerCase();
+    const rowPass = String(data[i][3] || "").trim();
+    const perfil = String(data[i][4] || "Analista").trim();
+    const status = String(data[i][8] || "Ativo").trim();
+    const dataDesligamento = formatDateCell(data[i][9]);
 
-    if (uEmail === email && uPass === password) {
-      if (ativo !== "SIM") {
-        return jsonResponse({ ok: false, error: "Acesso desativado. Contate a supervisão." });
+    if (rowEmail === email) {
+      if (perfil !== "Supervisor") {
+        return { ok: false, error: "Analistas não precisam de senha. Utilize a aba Analista." };
       }
-      if (statusColab === "Demitido" && dataDeslig && todayStr >= dataDeslig) {
-        return jsonResponse({ ok: false, error: "Acesso encerrado conforme desligamento." });
+      if (rowPass !== password) {
+        return { ok: false, error: "Senha incorreta." };
       }
-      return jsonResponse({
+      if (status === "Demitido" && dataDesligamento && todayStr >= dataDesligamento) {
+        return { ok: false, error: "Acesso bloqueado por desligamento em " + dataDesligamento + "." };
+      }
+
+      return {
         ok: true,
         user: {
-          id: String(u.ID_Usuario || ""),
-          nome: String(u.Nome || ""),
-          email: uEmail,
-          perfil: String(u.Perfil || "Analista"),
-          escalaPadrao: String(u.Escala_Padrao || "3"),
-          primeiroAcesso: String(u.Primeiro_Acesso || "NÃO").trim().toUpperCase() === "SIM",
-          notificarApp: String(u.Notificar_App || "SIM").trim().toUpperCase() === "SIM",
-          supervisorResponsavel: String(u.Supervisor_Responsavel || "").trim().toLowerCase(),
-          statusColaborador: statusColab,
-          dataDesligamento: dataDeslig,
-          diasPresenciais: String(u.Dias_Presenciais || "2,4").trim()
+          id: String(data[i][0] || "").trim(),
+          nome: String(data[i][1] || "").trim(),
+          email: rowEmail,
+          perfil: "Supervisor",
+          escalaPadrao: String(data[i][5] || "Todas").trim(),
+          primeiroAcesso: String(data[i][6] || "").trim().toUpperCase() === "SIM",
+          supervisorResponsavel: "",
+          statusColaborador: status,
+          dataDesligamento: dataDesligamento
         }
-      });
+      };
     }
   }
-  return jsonResponse({ ok: false, error: "E-mail ou senha incorretos." });
+
+  return { ok: false, error: "Supervisor não encontrado na base." };
 }
 
 function actionChangePassword(ss, payload) {
-  var email = String(payload.email || "").trim().toLowerCase();
-  var newPassword = String(payload.newPassword || "").trim();
-  if (!email || newPassword.length < 6) {
-    return jsonResponse({ ok: false, error: "A nova senha deve ter pelo menos 6 caracteres." });
+  const email = String(payload.email || "").trim().toLowerCase();
+  const newPassword = String(payload.newPassword || "").trim();
+
+  if (!email || newPassword.length < 4) {
+    return { ok: false, error: "A nova senha deve ter pelo menos 4 caracteres." };
   }
 
-  var sheet = ss.getSheetByName("Usuarios");
-  var users = getSheetData(sheet);
-  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  var colSenha = headers.indexOf("Senha") + 1;
-  var colPrimeiro = headers.indexOf("Primeiro_Acesso") + 1;
+  const usersSheet = getSheet(ss, SHEET_NAMES.USERS);
+  const data = usersSheet.getDataRange().getValues();
 
-  for (var i = 0; i < users.length; i++) {
-    var uEmail = String(users[i].Email || "").trim().toLowerCase();
-    if (uEmail === email) {
-      var rowIdx = users[i]._rowIndex;
-      if (colSenha > 0) sheet.getRange(rowIdx, colSenha).setValue(newPassword);
-      if (colPrimeiro > 0) sheet.getRange(rowIdx, colPrimeiro).setValue("NÃO");
-      return jsonResponse({ ok: true });
+  for (let i = 1; i < data.length; i++) {
+    const rowEmail = String(data[i][2] || "").trim().toLowerCase();
+    if (rowEmail === email) {
+      usersSheet.getRange(i + 1, 4).setValue(newPassword);
+      usersSheet.getRange(i + 1, 7).setValue("NÃO");
+      return { ok: true };
     }
   }
-  return jsonResponse({ ok: false, error: "Usuário não encontrado." });
+
+  return { ok: false, error: "Usuário não encontrado." };
 }
 
 function actionGetInitialData(ss, payload) {
-  var email = String(payload.email || "").trim().toLowerCase();
-  var perfil = String(payload.perfil || "Analista").trim();
+  const email = String(payload.email || "").trim().toLowerCase();
+  const perfil = String(payload.perfil || "Analista").trim();
 
-  var escSheet = ss.getSheetByName("Escalas_Base");
-  var escRows = escSheet ? getSheetData(escSheet) : [];
-  var scales = { "1": {}, "2": {}, "3": {} };
+  const scales = getScalesMap(ss);
+  const occurrences = getOccurrencesList(ss, email, perfil);
+  const adminAdjustments = getAdminAdjustmentsList(ss, email, perfil);
+  const users = getUsersList(ss);
+  const selfUser = users.find(function (u) { return u.email === email; }) || null;
+  const analysts = users.filter(function (u) { return u.perfil === "Analista"; });
+  const supervisors = users
+    .filter(function (u) { return u.perfil === "Supervisor" && u.statusColaborador !== "Demitido"; })
+    .map(function (s) { return { id: s.id, nome: s.nome, email: s.email }; });
 
-  for (var i = 0; i < escRows.length; i++) {
-    var r = escRows[i];
-    var turma = String(r.Turma_Escala || "").trim();
-    var mes = formatDateCell(r.Mes_Ref).slice(0, 7);
-    if (!turma || !mes) continue;
-    if (!scales[turma]) scales[turma] = {};
-    scales[turma][mes] = {
-      off: parseDayList(r.Dias_Folga),
-      holiday: parseDayList(r.Feriados),
-      optional: parseDayList(r.Ponto_Facultativo)
-    };
-  }
-
-  var ocrSheet = ss.getSheetByName("Ocorrencias");
-  var ocrRows = ocrSheet ? getSheetData(ocrSheet) : [];
-  var occurrences = [];
-
-  for (var j = 0; j < ocrRows.length; j++) {
-    var o = ocrRows[j];
-    var oEmail = String(o.Email_Analista || "").trim().toLowerCase();
-    if (perfil === "Supervisor" || oEmail === email) {
-      occurrences.push({
-        id: String(o.ID_Ocorrencia || ""),
-        dataRegistro: String(o.Data_Registro || ""),
-        dataEscala: formatDateCell(o.Data_Escala),
-        emailAnalista: oEmail,
-        nomeAnalista: String(o.Nome_Analista || ""),
-        turmaEscala: String(o.Turma_Escala || ""),
-        tipoOcorrencia: String(o.Tipo_Ocorrencia || ""),
-        horasExtrasMin: Number(o.Horas_Extras_Min || 0),
-        modalidade: String(o.Modalidade || ""),
-        observacao: String(o.Observacao || ""),
-        notificarSupervisor: String(o.Notificar_Supervisor || "SIM").trim().toUpperCase(),
-        statusSupervisao: String(o.Status_Supervisao || "Pendente"),
-        dataValidacao: String(o.Data_Validacao || ""),
-        comentarioSupervisor: String(o.Comentario_Supervisor || "")
-      });
-    }
-  }
-
-  var adjSheet = ss.getSheetByName("Ajustes_Escala_Admin");
-  var adjRows = adjSheet ? getSheetData(adjSheet) : [];
-  var adminAdjustments = [];
-
-  for (var k = 0; k < adjRows.length; k++) {
-    var a = adjRows[k];
-    var aEmail = String(a.Email_Analista || "").trim().toLowerCase();
-    if (perfil === "Supervisor" || aEmail === email) {
-      adminAdjustments.push({
-        id: String(a.ID_Ajuste || ""),
-        dataRegistro: String(a.Data_Registro || ""),
-        emailSupervisor: String(a.Email_Supervisor || "").trim().toLowerCase(),
-        emailAnalista: aEmail,
-        nomeAnalista: String(a.Nome_Analista || ""),
-        tipoAjuste: String(a.Tipo_Ajuste || ""),
-        dataInicio: formatDateCell(a.Data_Inicio),
-        dataFim: formatDateCell(a.Data_Fim),
-        novoStatus: String(a.Novo_Status || ""),
-        novaModalidade: String(a.Nova_Modalidade || ""),
-        novaTurma: String(a.Nova_Turma || ""),
-        observacao: String(a.Observacao || "")
-      });
-    }
-  }
-
-  var usrSheet = ss.getSheetByName("Usuarios");
-  var usrRows = usrSheet ? getSheetData(usrSheet) : [];
-  var analysts = [];
-  var selfUser = null;
-
-  for (var m = 0; m < usrRows.length; m++) {
-    var u = usrRows[m];
-    var uEmail = String(u.Email || "").trim().toLowerCase();
-    var uPerfil = String(u.Perfil || "Analista").trim();
-    var ativo = String(u.Ativo || "SIM").trim().toUpperCase();
-    var item = {
-      id: String(u.ID_Usuario || ""),
-      nome: String(u.Nome || ""),
-      email: uEmail,
-      perfil: uPerfil,
-      escalaPadrao: String(u.Escala_Padrao || "3").trim(),
-      supervisorResponsavel: String(u.Supervisor_Responsavel || "").trim().toLowerCase(),
-      statusColaborador: String(u.Status_Colaborador || "Ativo").trim(),
-      dataDesligamento: formatDateCell(u.Data_Desligamento),
-      diasPresenciais: String(u.Dias_Presenciais || "2,4").trim(),
-      ativo: ativo
-    };
-    if (uEmail === email) {
-      selfUser = item;
-    }
-    if (perfil === "Supervisor" && uPerfil === "Analista" && ativo === "SIM") {
-      analysts.push(item);
-    }
-  }
-
-  return jsonResponse({
+  return {
     ok: true,
     scales: scales,
     occurrences: occurrences,
     adminAdjustments: adminAdjustments,
+    selfUser: selfUser,
     analysts: analysts,
-    selfUser: selfUser
-  });
+    supervisors: supervisors
+  };
 }
 
-function parseDayList(val) {
-  if (val === null || val === undefined || val === "") return [];
-  if (typeof val === "number") return [val];
-  return String(val)
-    .split(",")
-    .map(function(s) { return Number(s.trim()); })
-    .filter(function(n) { return !isNaN(n) && n > 0; });
+function getUsersList(ss) {
+  const sheet = getSheet(ss, SHEET_NAMES.USERS);
+  const data = sheet.getDataRange().getValues();
+  const list = [];
+
+  for (let i = 1; i < data.length; i++) {
+    const email = String(data[i][2] || "").trim().toLowerCase();
+    if (!email) continue;
+    list.push({
+      id: String(data[i][0] || "").trim(),
+      nome: String(data[i][1] || "").trim(),
+      email: email,
+      perfil: String(data[i][4] || "Analista").trim(),
+      escalaPadrao: String(data[i][5] || "3").trim(),
+      primeiroAcesso: String(data[i][6] || "").trim().toUpperCase() === "SIM",
+      supervisorResponsavel: String(data[i][7] || "").trim().toLowerCase(),
+      statusColaborador: String(data[i][8] || "Ativo").trim(),
+      dataDesligamento: formatDateCell(data[i][9]),
+      diasPresenciais: String(data[i][10] || "2,4").trim()
+    });
+  }
+  return list;
+}
+
+function getScalesMap(ss) {
+  const sheet = getSheet(ss, SHEET_NAMES.SCALES);
+  const data = sheet.getDataRange().getValues();
+  const result = { "1": {}, "2": {}, "3": {} };
+
+  for (let i = 1; i < data.length; i++) {
+    const turma = String(data[i][0] || "").trim();
+    const anoMes = String(data[i][1] || "").trim();
+    if (!turma || !anoMes) continue;
+    if (!result[turma]) result[turma] = {};
+
+    result[turma][anoMes] = {
+      off: parseIntList(data[i][2]),
+      holiday: parseIntList(data[i][3]),
+      optional: parseIntList(data[i][4])
+    };
+  }
+  return result;
+}
+
+function getOccurrencesList(ss, email, perfil) {
+  const sheet = getSheet(ss, SHEET_NAMES.OCCURRENCES);
+  const data = sheet.getDataRange().getValues();
+  const list = [];
+
+  for (let i = 1; i < data.length; i++) {
+    const id = String(data[i][0] || "").trim();
+    if (!id) continue;
+
+    const rowEmail = String(data[i][3] || "").trim().toLowerCase();
+    if (perfil !== "Supervisor" && email && rowEmail !== email) {
+      continue;
+    }
+
+    list.push({
+      id: id,
+      dataRegistro: formatDateCell(data[i][1]),
+      dataEscala: formatDateCell(data[i][2]),
+      emailAnalista: rowEmail,
+      nomeAnalista: String(data[i][4] || "").trim(),
+      turmaEscala: String(data[i][5] || "").trim(),
+      tipoOcorrencia: String(data[i][6] || "").trim(),
+      horasExtrasMin: Number(data[i][7] || 0),
+      modalidade: String(data[i][8] || "").trim(),
+      observacao: String(data[i][9] || "").trim(),
+      notificarSupervisor: String(data[i][10] || "").trim(),
+      statusSupervisao: String(data[i][11] || "Pendente").trim(),
+      dataValidacao: formatDateCell(data[i][12]),
+      comentarioSupervisor: String(data[i][13] || "").trim()
+    });
+  }
+  return list;
+}
+
+function getAdminAdjustmentsList(ss, email, perfil) {
+  const sheet = getSheet(ss, SHEET_NAMES.ADMIN_ADJUSTMENTS);
+  const data = sheet.getDataRange().getValues();
+  const list = [];
+
+  for (let i = 1; i < data.length; i++) {
+    const id = String(data[i][0] || "").trim();
+    if (!id) continue;
+
+    const rowEmailAnalista = String(data[i][3] || "").trim().toLowerCase();
+    if (perfil !== "Supervisor" && email && rowEmailAnalista !== email) {
+      continue;
+    }
+
+    list.push({
+      id: id,
+      dataRegistro: formatDateCell(data[i][1]),
+      emailSupervisor: String(data[i][2] || "").trim().toLowerCase(),
+      emailAnalista: rowEmailAnalista,
+      nomeAnalista: String(data[i][4] || "").trim(),
+      tipoAjuste: String(data[i][5] || "").trim(),
+      dataInicio: formatDateCell(data[i][6]),
+      dataFim: formatDateCell(data[i][7]),
+      novoStatus: String(data[i][8] || "").trim(),
+      novaModalidade: String(data[i][9] || "").trim(),
+      novaTurma: String(data[i][10] || "").trim(),
+      observacao: String(data[i][11] || "").trim()
+    });
+  }
+  return list;
 }
 
 function actionSubmitOccurrence(ss, payload) {
-  var sheet = ss.getSheetByName("Ocorrencias");
-  var stamp = getNowStamp();
-  var id = "OCR-" + String(new Date().getTime()).slice(-6);
-  var notifyFlag = payload.notificarSupervisor ? "SIM" : "NÃO";
-  var statusSup = payload.notificarSupervisor ? "Pendente" : "Apenas Registro";
+  const sheet = getSheet(ss, SHEET_NAMES.OCCURRENCES);
+  const id = "OCR-" + String(Date.now()).slice(-6);
+  const nowStr = formatDateCell(new Date());
+  const notify = payload.notificarSupervisor ? "SIM" : "NÃO";
+  const statusSup = payload.notificarSupervisor ? "Pendente" : "Apenas Registro";
 
-  sheet.appendRow([
+  const row = [
     id,
-    stamp,
-    String(payload.dataEscala || ""),
+    nowStr,
+    String(payload.dataEscala || "").trim(),
     String(payload.emailAnalista || "").trim().toLowerCase(),
-    String(payload.nomeAnalista || ""),
-    String(payload.turmaEscala || ""),
-    String(payload.tipoOcorrencia || ""),
+    String(payload.nomeAnalista || "").trim(),
+    String(payload.turmaEscala || "3").trim(),
+    String(payload.tipoOcorrencia || "").trim(),
     Number(payload.horasExtrasMin || 0),
-    String(payload.modalidade || ""),
-    String(payload.observacao || ""),
-    notifyFlag,
+    String(payload.modalidade || "").trim(),
+    String(payload.observacao || "").trim(),
+    notify,
     statusSup,
     "",
     ""
-  ]);
+  ];
 
-  return jsonResponse({
+  sheet.appendRow(row);
+
+  return {
     ok: true,
     occurrence: {
       id: id,
-      dataRegistro: stamp,
-      dataEscala: String(payload.dataEscala || ""),
-      emailAnalista: String(payload.emailAnalista || "").trim().toLowerCase(),
-      nomeAnalista: String(payload.nomeAnalista || ""),
-      turmaEscala: String(payload.turmaEscala || ""),
-      tipoOcorrencia: String(payload.tipoOcorrencia || ""),
-      horasExtrasMin: Number(payload.horasExtrasMin || 0),
-      modalidade: String(payload.modalidade || ""),
-      observacao: String(payload.observacao || ""),
-      notificarSupervisor: notifyFlag,
+      dataRegistro: nowStr,
+      dataEscala: row[2],
+      emailAnalista: row[3],
+      nomeAnalista: row[4],
+      turmaEscala: row[5],
+      tipoOcorrencia: row[6],
+      horasExtrasMin: row[7],
+      modalidade: row[8],
+      observacao: row[9],
+      notificarSupervisor: notify,
       statusSupervisao: statusSup,
       dataValidacao: "",
       comentarioSupervisor: ""
     }
-  });
+  };
 }
 
 function actionReviewOccurrence(ss, payload) {
-  var id = String(payload.id || "").trim();
-  var decision = String(payload.decision || "Aprovado").trim();
-  var comment = String(payload.comentario || "").trim();
-  if (!id) return jsonResponse({ ok: false, error: "ID inválido." });
+  const targetId = String(payload.id || "").trim();
+  const decision = String(payload.decision || "").trim();
+  const comment = String(payload.comentario || "").trim();
 
-  var sheet = ss.getSheetByName("Ocorrencias");
-  var rows = getSheetData(sheet);
-  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  var colStatus = headers.indexOf("Status_Supervisao") + 1;
-  var colDataVal = headers.indexOf("Data_Validacao") + 1;
-  var colComent = headers.indexOf("Comentario_Supervisor") + 1;
-  var stamp = getNowStamp();
+  if (!targetId || (decision !== "Aprovado" && decision !== "Rejeitado")) {
+    return { ok: false, error: "Parâmetros de validação inválidos." };
+  }
 
-  for (var i = 0; i < rows.length; i++) {
-    if (String(rows[i].ID_Ocorrencia || "").trim() === id) {
-      var rIdx = rows[i]._rowIndex;
-      if (colStatus > 0) sheet.getRange(rIdx, colStatus).setValue(decision);
-      if (colDataVal > 0) sheet.getRange(rIdx, colDataVal).setValue(stamp);
-      if (colComent > 0) sheet.getRange(rIdx, colComent).setValue(comment);
-      return jsonResponse({ ok: true, dataValidacao: stamp });
+  const sheet = getSheet(ss, SHEET_NAMES.OCCURRENCES);
+  const data = sheet.getDataRange().getValues();
+  const nowStr = formatDateCell(new Date());
+
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0] || "").trim() === targetId) {
+      sheet.getRange(i + 1, 12).setValue(decision);
+      sheet.getRange(i + 1, 13).setValue(nowStr);
+      sheet.getRange(i + 1, 14).setValue(comment);
+      return { ok: true, id: targetId, statusSupervisao: decision, dataValidacao: nowStr };
     }
   }
-  return jsonResponse({ ok: false, error: "Ocorrência não encontrada." });
+
+  return { ok: false, error: "Ocorrência não encontrada." };
 }
 
 function actionAdminManageAnalyst(ss, payload) {
-  var emailAnalista = String(payload.emailAnalista || "").trim().toLowerCase();
-  var emailSup = String(payload.emailSupervisor || "").trim().toLowerCase();
-  var tipoAjuste = String(payload.tipoAjuste || "Ajuste Pontual").trim();
-  var dataInicio = String(payload.dataInicio || "").trim();
-  var dataFim = String(payload.dataFim || dataInicio).trim();
-  var novoStatus = String(payload.novoStatus || "").trim();
-  var novaModalidade = String(payload.novaModalidade || "").trim();
-  var novaTurma = String(payload.novaTurma || "").trim();
-  var obs = String(payload.observacao || "").trim();
+  const emailSupervisor = String(payload.emailSupervisor || "").trim().toLowerCase();
+  const emailAnalista = String(payload.emailAnalista || "").trim().toLowerCase();
+  const nomeAnalista = String(payload.nomeAnalista || "").trim();
+  const tipoAjuste = String(payload.tipoAjuste || "").trim();
+  const dataInicio = String(payload.dataInicio || "").trim();
+  const dataFim = String(payload.dataFim || dataInicio).trim();
+  const novoStatus = String(payload.novoStatus || "").trim();
+  const novaModalidade = String(payload.novaModalidade || "").trim();
+  const novaTurma = String(payload.novaTurma || "").trim();
+  const observacao = String(payload.observacao || "").trim();
 
-  if (!emailAnalista) return jsonResponse({ ok: false, error: "Analista não informado." });
+  if (!emailAnalista || !tipoAjuste) {
+    return { ok: false, error: "Analista ou tipo de ajuste não informado." };
+  }
 
-  var usrSheet = ss.getSheetByName("Usuarios");
-  var users = getSheetData(usrSheet);
-  var headers = usrSheet.getRange(1, 1, 1, usrSheet.getLastColumn()).getValues()[0];
-  var colEscala = headers.indexOf("Escala_Padrao") + 1;
-  var colStatusColab = headers.indexOf("Status_Colaborador") + 1;
-  var colDataDeslig = headers.indexOf("Data_Desligamento") + 1;
+  const usersSheet = getSheet(ss, SHEET_NAMES.USERS);
+  const usersData = usersSheet.getDataRange().getValues();
 
-  var nomeAnalista = String(payload.nomeAnalista || "");
-  for (var i = 0; i < users.length; i++) {
-    if (String(users[i].Email || "").trim().toLowerCase() === emailAnalista) {
-      var rIdx = users[i]._rowIndex;
-      if (!nomeAnalista) nomeAnalista = String(users[i].Nome || "");
-      if (novaTurma && colEscala > 0) {
-        usrSheet.getRange(rIdx, colEscala).setValue(novaTurma);
-      }
-      if (tipoAjuste === "Demissao") {
-        if (colStatusColab > 0) usrSheet.getRange(rIdx, colStatusColab).setValue("Demitido");
-        if (colDataDeslig > 0 && dataInicio) usrSheet.getRange(rIdx, colDataDeslig).setValue(dataInicio);
+  for (let i = 1; i < usersData.length; i++) {
+    const rowEmail = String(usersData[i][2] || "").trim().toLowerCase();
+    if (rowEmail === emailAnalista) {
+      if (tipoAjuste === "Troca de Escala" && novaTurma) {
+        usersSheet.getRange(i + 1, 6).setValue(novaTurma);
+      } else if (tipoAjuste === "Demissao" || tipoAjuste === "Demissão") {
+        usersSheet.getRange(i + 1, 9).setValue("Demitido");
+        usersSheet.getRange(i + 1, 10).setValue(dataInicio);
       } else if (tipoAjuste === "Reativar") {
-        if (colStatusColab > 0) usrSheet.getRange(rIdx, colStatusColab).setValue("Ativo");
-        if (colDataDeslig > 0) usrSheet.getRange(rIdx, colDataDeslig).setValue("");
+        usersSheet.getRange(i + 1, 9).setValue("Ativo");
+        usersSheet.getRange(i + 1, 10).setValue("");
       }
       break;
     }
   }
 
-  var adjSheet = ss.getSheetByName("Ajustes_Escala_Admin");
-  var stamp = getNowStamp();
-  var id = "ADJ-" + String(new Date().getTime()).slice(-6);
-
-  if (adjSheet && tipoAjuste !== "Troca de Escala" && tipoAjuste !== "Reativar") {
-    adjSheet.appendRow([
-      id,
-      stamp,
-      emailSup,
-      emailAnalista,
-      nomeAnalista,
-      tipoAjuste,
-      dataInicio,
-      dataFim,
-      novoStatus,
-      novaModalidade,
-      novaTurma,
-      obs
-    ]);
+  if (tipoAjuste === "Troca de Escala" || tipoAjuste === "Reativar") {
+    return { ok: true };
   }
 
-  return jsonResponse({
+  const adjSheet = getSheet(ss, SHEET_NAMES.ADMIN_ADJUSTMENTS);
+  const id = "ADJ-" + String(Date.now()).slice(-6);
+  const nowStr = formatDateCell(new Date());
+
+  const row = [
+    id,
+    nowStr,
+    emailSupervisor,
+    emailAnalista,
+    nomeAnalista,
+    tipoAjuste,
+    dataInicio,
+    dataFim,
+    novoStatus,
+    novaModalidade,
+    novaTurma,
+    observacao
+  ];
+
+  adjSheet.appendRow(row);
+
+  return {
     ok: true,
     adjustment: {
       id: id,
-      dataRegistro: stamp,
-      emailSupervisor: emailSup,
+      dataRegistro: nowStr,
+      emailSupervisor: emailSupervisor,
       emailAnalista: emailAnalista,
       nomeAnalista: nomeAnalista,
       tipoAjuste: tipoAjuste,
@@ -433,7 +571,7 @@ function actionAdminManageAnalyst(ss, payload) {
       novoStatus: novoStatus,
       novaModalidade: novaModalidade,
       novaTurma: novaTurma,
-      observacao: obs
+      observacao: observacao
     }
-  });
+  };
 }
