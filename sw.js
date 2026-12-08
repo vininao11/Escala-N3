@@ -1,5 +1,5 @@
-const CACHE = "escala-relato-v2";
-const CORE = ["./", "./index.html"];
+const CACHE = "escala-relato-v4";
+const CORE = ["./", "./index.html", "./style.css", "./app.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
