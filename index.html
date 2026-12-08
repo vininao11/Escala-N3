@@ -3,128 +3,1275 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0A2E1D" id="meta-theme-color" />
+  <meta name="theme-color" content="#082316" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Escala Relato" />
-  <title>PicPay • Escala Relato</title>
-  <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="icon" id="app-icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%23082316%27/%3E%3Crect%20x%3D%273.5%27%20y%3D%273.5%27%20width%3D%2757%27%20height%3D%2757%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%2311C76F%27%20stroke-opacity%3D%27.22%27/%3E%3Cpath%20d%3D%27M13%2044V20L28%2044V20%27%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M36%2023.5C38%2021.5%2041%2020.5%2044%2020.5C49%2020.5%2052%2023%2052%2026.5C52%2030%2049%2032%2044.5%2032C49.5%2032%2053%2034.5%2053%2038.5C53%2042.5%2049.5%2045%2044%2045C40.5%2045%2037.5%2044%2035.5%2041.5%27%20fill%3D%27none%27%20stroke%3D%27%2311C76F%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" id="apple-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%23082316%27/%3E%3Crect%20x%3D%273.5%27%20y%3D%273.5%27%20width%3D%2757%27%20height%3D%2757%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%2311C76F%27%20stroke-opacity%3D%27.22%27/%3E%3Cpath%20d%3D%27M13%2044V20L28%2044V20%27%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M36%2023.5C38%2021.5%2041%2020.5%2044%2020.5C49%2020.5%2052%2023%2052%2026.5C52%2030%2049%2032%2044.5%2032C49.5%2032%2053%2034.5%2053%2038.5C53%2042.5%2049.5%2045%2044%2045C40.5%2045%2037.5%2044%2035.5%2041.5%27%20fill%3D%27none%27%20stroke%3D%27%2311C76F%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22PicPay%20%E2%80%A2%20Escala%20Relato%22%2C%20%22short_name%22%3A%20%22Escala%20N3%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22background_color%22%3A%20%22%23082316%22%2C%20%22theme_color%22%3A%20%22%23082316%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%252064%252064%2527%253E%253Crect%2520width%253D%252764%2527%2520height%253D%252764%2527%2520rx%253D%252715%2527%2520fill%253D%2527%2523082316%2527/%253E%253Crect%2520x%253D%25273.5%2527%2520y%253D%25273.5%2527%2520width%253D%252757%2527%2520height%253D%252757%2527%2520rx%253D%252712%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%252311C76F%2527%2520stroke-opacity%253D%2527.22%2527/%253E%253Cpath%2520d%253D%2527M13%252044V20L28%252044V20%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523FFFFFF%2527%2520stroke-width%3D%25275%2527%2520stroke-linecap%253D%2527round%2527%2520stroke-linejoin%253D%2527round%2527/%253E%253Cpath%2520d%253D%2527M36%252023.5C38%252021.5%252041%252020.5%252044%252020.5C49%252020.5%252052%252023%252052%252026.5C52%252030%252049%252032%252044.5%252032C49.5%252032%252053%252034.5%252053%252038.5C53%252042.5%252049.5%252045%252044%252045C40.5%252045%252037.5%252044%252035.5%252041.5%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%252311C76F%2527%2520stroke-width%3D%25275%2527%2520stroke-linecap%253D%2527round%2527%2520stroke-linejoin%253D%2527round%2527/%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D" />
+  <meta name="apple-mobile-web-app-title" content="Escala N3" />
+  <title>PicPay - Time de Relato • N3</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23082316'/%3E%3Crect x='6' y='6' width='116' height='116' rx='25' fill='none' stroke='%2311C76F' stroke-opacity='0.35' stroke-width='3'/%3E%3Ctext x='64' y='79' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='54' letter-spacing='-2' fill='%23FFFFFF'%3EN%3Ctspan fill='%2311C76F'%3E3%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%23082316'/%3E%3Crect x='8' y='8' width='164' height='164' rx='35' fill='none' stroke='%2311C76F' stroke-opacity='0.4' stroke-width='4'/%3E%3Ctext x='90' y='111' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='76' letter-spacing='-3' fill='%23FFFFFF'%3EN%3Ctspan fill='%2311C76F'%3E3%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22PicPay%20-%20Time%20de%20Relato%20N3%22%2C%22short_name%22%3A%22Escala%20N3%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23082316%22%2C%22theme_color%22%3A%22%23082316%22%7D" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <style>
+    :root {
+      --bg-app: #F5F7F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF0EE;
+      --border-hairline: rgba(15, 23, 19, 0.08);
+      --border-strong: rgba(15, 23, 19, 0.16);
+      --text-primary: #101613;
+      --text-secondary: #58645E;
+      --text-tertiary: #87928C;
+      --brand: #11C76F;
+      --brand-deep: #082316;
+      --brand-soft: rgba(17, 199, 111, 0.12);
+      --brand-text: #098549;
+      --off-bg: rgba(225, 29, 72, 0.09);
+      --off-text: #BE123C;
+      --holiday-bg: rgba(217, 119, 6, 0.12);
+      --holiday-text: #B45309;
+      --optional-bg: rgba(2, 132, 199, 0.11);
+      --optional-text: #0369A1;
+      --sick-bg: rgba(124, 58, 237, 0.11);
+      --sick-text: #6D28D9;
+      --absent-bg: rgba(220, 38, 38, 0.13);
+      --absent-text: #B91C1C;
+      --vacation-bg: rgba(13, 148, 136, 0.13);
+      --vacation-text: #0F766E;
+      --leave-bg: rgba(234, 88, 12, 0.13);
+      --leave-text: #C2410C;
+      --shadow-card: 0 1px 2px rgba(15, 23, 19, 0.03), 0 6px 18px rgba(15, 23, 19, 0.025);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html.dark {
+      --bg-app: #0B0E0C;
+      --bg-surface: #131815;
+      --bg-subtle: #1B221E;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #F2F5F3;
+      --text-secondary: #96A29C;
+      --text-tertiary: #606B65;
+      --brand: #11C76F;
+      --brand-deep: #061A10;
+      --brand-soft: rgba(17, 199, 111, 0.15);
+      --brand-text: #34D987;
+      --off-bg: rgba(244, 63, 94, 0.14);
+      --off-text: #FDA4AF;
+      --holiday-bg: rgba(245, 158, 11, 0.15);
+      --holiday-text: #FCD34D;
+      --optional-bg: rgba(56, 189, 248, 0.15);
+      --optional-text: #7DD3FC;
+      --sick-bg: rgba(167, 139, 250, 0.16);
+      --sick-text: #C4B5FD;
+      --absent-bg: rgba(248, 113, 113, 0.16);
+      --absent-text: #FCA5A5;
+      --vacation-bg: rgba(45, 212, 191, 0.16);
+      --vacation-text: #5EEAD4;
+      --leave-bg: rgba(251, 146, 60, 0.16);
+      --leave-text: #FDBA74;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #082316;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .n3-emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: rgba(17, 199, 111, 0.08);
+      border: 1.5px solid rgba(17, 199, 111, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      animation: emblemIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .n3-emblem span {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+    }
+
+    .n3-emblem span em {
+      font-style: normal;
+      color: #11C76F;
+    }
+
+    @keyframes emblemIn {
+      from { opacity: 0; transform: scale(0.88) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .loader-title {
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeUpText 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    .loader-bar {
+      width: 110px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 16px;
+      opacity: 0;
+      animation: fadeUpText 0.5s ease 0.32s forwards;
+    }
+
+    .loader-bar-fill {
+      width: 45%;
+      height: 100%;
+      background: #11C76F;
+      border-radius: 99px;
+      animation: barSlide 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes barSlide {
+      from { transform: translateX(-10%); }
+      to { transform: translateX(130%); }
+    }
+
+    @keyframes fadeUpText {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: var(--bg-app);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 24px);
+      overflow-y: auto;
+    }
+
+    .auth-screen.open {
+      display: flex;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .n3-badge-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: #082316;
+      border: 1px solid rgba(17, 199, 111, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .n3-badge-sm em {
+      font-style: normal;
+      color: #11C76F;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(var(--safe-top) + 6px);
+      padding-bottom: calc(var(--safe-bottom) + 88px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      width: 100%;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .n3-pill-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #082316;
+      border: 1px solid rgba(17, 199, 111, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .n3-pill-logo em {
+      font-style: normal;
+      color: #11C76F;
+    }
+
+    .brand-text-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub-line {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .sim-pill {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .sim-pill.active {
+      border-color: var(--brand);
+      color: var(--brand-text);
+      background: var(--brand-soft);
+    }
+
+    main {
+      padding: 4px 16px 24px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .view {
+      display: none;
+      animation: viewIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 13px;
+      width: 100%;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-tertiary);
+    }
+
+    .hero-date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-date-row .eyebrow {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-tag.work { background: var(--brand-soft); color: var(--brand-text); }
+    .status-tag.off { background: var(--off-bg); color: var(--off-text); }
+    .status-tag.holiday { background: var(--holiday-bg); color: var(--holiday-text); }
+    .status-tag.optional { background: var(--optional-bg); color: var(--optional-text); }
+    .status-tag.sick { background: var(--sick-bg); color: var(--sick-text); }
+    .status-tag.absent { background: var(--absent-bg); color: var(--absent-text); }
+    .status-tag.vacation { background: var(--vacation-bg); color: var(--vacation-text); }
+    .status-tag.leave { background: var(--leave-bg); color: var(--leave-text); }
+    .status-tag.pending { background: var(--bg-subtle); color: var(--text-secondary); }
+
+    .hero-headline {
+      font-size: clamp(22px, 6vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .meta-cell {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .meta-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 12px;
+    }
+
+    .week-day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 2px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 0.1s ease;
+    }
+
+    .week-day-pill:active { transform: scale(0.94); }
+    .week-day-pill.work { background: var(--brand-soft); color: var(--brand-text); }
+    .week-day-pill.off { background: var(--off-bg); color: var(--off-text); }
+    .week-day-pill.holiday { background: var(--holiday-bg); color: var(--holiday-text); }
+    .week-day-pill.optional { background: var(--optional-bg); color: var(--optional-text); }
+    .week-day-pill.sick { background: var(--sick-bg); color: var(--sick-text); }
+    .week-day-pill.absent { background: var(--absent-bg); color: var(--absent-text); }
+    .week-day-pill.vacation { background: var(--vacation-bg); color: var(--vacation-text); }
+    .week-day-pill.leave { background: var(--leave-bg); color: var(--leave-text); }
+    .week-day-pill.today { border-color: var(--text-primary); }
+
+    .wd-name {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.8;
+      text-transform: uppercase;
+    }
+
+    .wd-num {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .wd-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      margin-top: 3px;
+    }
+
+    .weather-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .weather-info {
+      min-width: 0;
+      flex: 1 1 150px;
+    }
+
+    .weather-main {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .weather-temp {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .weather-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .rain-chip {
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rain-chip.alert {
+      background: var(--optional-bg);
+      color: var(--optional-text);
+    }
+
+    .tomorrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tomorrow-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cal-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: capitalize;
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      margin-bottom: 8px;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      touch-action: pan-y;
+    }
+
+    .day-cell {
+      aspect-ratio: 1 / 1.08;
+      min-width: 0;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s ease;
+    }
+
+    .day-cell:active { transform: scale(0.93); }
+    .day-cell.empty { pointer-events: none; }
+    .day-cell.work { background: var(--brand-soft); color: var(--brand-text); }
+    .day-cell.off { background: var(--off-bg); color: var(--off-text); }
+    .day-cell.holiday { background: var(--holiday-bg); color: var(--holiday-text); }
+    .day-cell.optional { background: var(--optional-bg); color: var(--optional-text); }
+    .day-cell.sick { background: var(--sick-bg); color: var(--sick-text); }
+    .day-cell.absent { background: var(--absent-bg); color: var(--absent-text); }
+    .day-cell.vacation { background: var(--vacation-bg); color: var(--vacation-text); }
+    .day-cell.leave { background: var(--leave-bg); color: var(--leave-text); }
+    .day-cell.outside { background: var(--bg-subtle); color: var(--text-tertiary); font-weight: 400; }
+    .day-cell.today { border-color: var(--text-primary); box-shadow: 0 0 0 1px var(--text-primary); }
+
+    .day-indicators {
+      display: flex;
+      gap: 3px;
+      margin-top: 3px;
+      height: 4px;
+    }
+
+    .ind-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      min-width: 0;
+    }
+
+    .stat-num {
+      font-size: clamp(19px, 5.5vw, 23px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-top: 5px;
+    }
+
+    .analyst-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .analyst-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ocr-card {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .ocr-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ocr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .ocr-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { min-height: 36px; font-size: 12px; padding: 6px 10px; border-radius: 10px; width: auto; }
+    .btn-primary { background: var(--brand); border-color: var(--brand); color: #052214; font-weight: 700; }
+    .btn-danger { background: var(--off-bg); border-color: transparent; color: var(--off-text); }
+    .btn-subtle { background: var(--bg-subtle); border-color: transparent; }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .weekday-pills {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 12px;
+    }
+
+    .wk-pill {
+      height: 38px;
+      min-width: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .wk-pill.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-text);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-hairline);
+      padding: 7px 10px calc(var(--safe-bottom) + 7px);
+    }
+
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-tertiary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--brand-text);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 3px;
+      right: calc(50% - 18px);
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: #E11D48;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-badge.show {
+      display: inline-flex;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.54);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 12px 18px calc(var(--safe-bottom) + 24px);
+      border-top: 1px solid var(--border-hairline);
+      max-height: 92dvh;
+      overflow-y: auto;
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 13px 0 7px;
+    }
+
+    .seg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .seg-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .seg-btn {
+      padding: 10px 6px;
+      min-width: 0;
+      border-radius: 11px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seg-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-text);
+    }
+
+    .extra-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .extra-inputs .quick-day-btn {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 400px) {
+      .extra-inputs {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      }
+      .extra-inputs .quick-day-btn {
+        grid-column: auto;
+      }
+    }
+
+    .input-box {
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .input-box:focus {
+      border-color: var(--brand);
+    }
+
+    textarea.input-box {
+      height: 74px;
+      padding: 10px 12px;
+      resize: none;
+    }
+
+    .quick-day-btn {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quick-day-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-text);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      margin-top: 13px;
+    }
+
+    .switch-input {
+      width: 42px;
+      height: 24px;
+      appearance: none;
+      background: var(--border-strong);
+      border-radius: 99px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .switch-input::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.2s ease;
+    }
+
+    .switch-input:checked {
+      background: var(--brand);
+    }
+
+    .switch-input:checked::after {
+      transform: translateX(18px);
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 950;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tech-footnote {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-top: 18px;
+    }
+  </style>
 </head>
 <body>
   <div id="preloader" aria-hidden="true">
-    <svg class="n3-frame" viewBox="0 0 64 64" fill="none">
-      <rect x="3.5" y="3.5" width="57" height="57" rx="14" stroke="rgba(17,199,111,0.30)" stroke-width="1.5" />
-      <path class="n3-p" d="M13 44V20L28 44V20" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-      <path class="n3-p" d="M36 23.5C38 21.5 41 20.5 44 20.5C49 20.5 52 23 52 26.5C52 30 49 32 44.5 32C49.5 32 53 34.5 53 38.5C53 42.5 49.5 45 44 45C40.5 45 37.5 44 35.5 41.5" stroke="#11C76F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-    <div class="n3-title">PicPay • Time de Relato</div>
+    <div class="n3-emblem"><span>N<em>3</em></span></div>
+    <div class="loader-title">PicPay - time de relato</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
   </div>
 
   <div id="toast" class="toast"></div>
-  <div id="undo-toast" class="undo-toast" role="status"><span id="undo-text"></span><button id="undo-btn" type="button">Desfazer</button></div>
+
+  <div id="login-screen" class="auth-screen">
+    <div class="auth-box">
+      <div class="card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+          <div class="n3-badge-sm">N<em>3</em></div>
+          <div>
+            <div style="font-size: 17px; font-weight: 800; letter-spacing: -0.02em;">PicPay - time de relato</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Acesso à escala e gestão N3</div>
+          </div>
+        </div>
+
+        <label class="field-label" style="margin-top: 0;">E-mail corporativo</label>
+        <input type="email" id="login-email" class="input-box" placeholder="nome.sobrenome@picpay.com" autocomplete="email" />
+
+        <label class="field-label">Senha</label>
+        <input type="password" id="login-password" class="input-box" placeholder="••••••" autocomplete="current-password" />
+
+        <div style="margin-top: 16px;">
+          <button type="button" id="login-submit-btn" class="btn btn-primary">Entrar</button>
+        </div>
+
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-hairline);">
+          <button type="button" id="toggle-api-setup-btn" class="btn btn-subtle btn-sm" style="width: 100%;">Configurar URL do Google Sheets</button>
+          <div id="api-setup-drawer" style="display: none; margin-top: 10px;">
+            <label class="field-label" style="margin-top: 0;">URL do Web App (Google Apps Script)</label>
+            <input type="url" id="login-api-url" class="input-box mono" placeholder="https://script.google.com/macros/s/.../exec" style="font-size: 12px;" />
+            <button type="button" id="save-login-api-btn" class="btn btn-sm" style="width: 100%; margin-top: 8px;">Salvar Conexão</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="first-access-screen" class="auth-screen">
+    <div class="auth-box">
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom: 6px;">Primeiro Acesso</div>
+        <h2 style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px;">Cadastre sua nova senha</h2>
+        <p id="first-access-user-label" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">Por segurança, substitua a senha provisória antes de continuar.</p>
+
+        <label class="field-label" style="margin-top: 0;">Nova senha (mínimo 6 caracteres)</label>
+        <input type="password" id="new-pass-input" class="input-box" placeholder="Digite sua nova senha" />
+
+        <label class="field-label">Confirmar nova senha</label>
+        <input type="password" id="confirm-pass-input" class="input-box" placeholder="Repita a nova senha" />
+
+        <div style="margin-top: 18px;">
+          <button type="button" id="save-new-pass-btn" class="btn btn-primary">Salvar Senha e Entrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="app-shell">
     <header class="topbar">
       <div class="brand-lockup">
-        <span class="brand-dot"></span>
-        <div class="brand-title">PicPay <span class="brand-divider">•</span> <span class="brand-team" id="header-scale-label">Escala Relato</span></div>
+        <div class="n3-pill-logo">N<em>3</em></div>
+        <div class="brand-text-wrap">
+          <div class="brand-title" id="header-scale-label">PicPay • Escala 3</div>
+          <div class="brand-sub-line" id="header-user-label">Time de Relato</div>
+        </div>
       </div>
       <div class="topbar-actions">
         <button id="sim-toggle" class="sim-pill" title="Simular outra data">
           <span id="sim-label">Hoje</span>
         </button>
+        <button id="sync-btn" class="icon-btn" aria-label="Sincronizar planilha">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+        </button>
         <button id="theme-toggle" class="icon-btn" aria-label="Alternar tema">
-          <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
       </div>
     </header>
 
-    <main id="analyst-main">
+    <main>
       <section id="view-today" class="view active">
-        <div id="festive-banner" class="festive-banner" style="display: none;">
-          <div class="festive-icon" id="festive-icon">🎉</div>
-          <div class="festive-copy">
-            <div class="festive-title" id="festive-title">Aviso especial</div>
-            <div class="festive-sub" id="festive-sub">Aproveite o seu dia!</div>
-          </div>
-        </div>
+        <div id="analyst-today-block">
+          <div class="card">
+            <div class="hero-date-row">
+              <span id="today-date-label" class="eyebrow">Terça, 8 de dezembro de 2026</span>
+              <span id="today-status-tag" class="status-tag pending">Inicia em 14/12</span>
+            </div>
+            <h1 id="today-headline" class="hero-headline">Escala disponível a partir do dia 14/12</h1>
+            <p id="today-sub" class="hero-sub">Faltam 6 dias para o início da escala (14/12/2026).</p>
 
-        <div class="card hero-card">
-          <div class="hero-glow"></div>
-          <div class="hero-date-row">
-            <span id="today-date-label" class="eyebrow">Carregando data</span>
-            <span id="today-status-tag" class="status-tag pending">Aguardando</span>
-          </div>
-          <h1 id="today-headline" class="hero-headline">Escala disponível a partir do dia 14/12</h1>
-          <p id="today-sub" class="hero-sub">Os turnos e folgas passam a valer em 14 de dezembro de 2026.</p>
-
-          <div class="hero-meta-grid">
-            <div class="meta-cell">
-              <div class="meta-label">Modalidade</div>
-              <div id="today-mode" class="meta-val">Inicia em 14/12</div>
-            </div>
-            <div class="meta-cell">
-              <div class="meta-label">Próxima folga</div>
-              <div id="next-off-label" class="meta-val mono">Disponível em 14/12</div>
-            </div>
-            <div class="meta-cell">
-              <div class="meta-label">Contagem</div>
-              <div id="streak-label" class="meta-val">Inicia em 14/12</div>
-            </div>
-            <div class="meta-cell">
-              <div class="meta-label">Próximo presencial</div>
-              <div id="next-office-label" class="meta-val">Sem previsão</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card wx-card">
-          <div id="wx-fx" class="wx-fx" aria-hidden="true"></div>
-          <div class="weather-clean">
-            <div class="weather-left">
-              <div id="weather-city" class="eyebrow">São Paulo • Agora</div>
-              <div class="weather-temp-row">
-                <span id="weather-temp" class="weather-temp mono">--°</span>
-                <div class="weather-details">
-                  <span id="weather-desc" class="weather-desc">Sincronizando clima...</span>
-                  <span id="weather-minmax" class="weather-minmax mono">Máx --° • Mín --°</span>
-                </div>
+            <div class="hero-meta-grid">
+              <div class="meta-cell">
+                <div class="meta-label">Modalidade</div>
+                <div id="today-mode" class="meta-val">Inicia em 14/12</div>
+              </div>
+              <div class="meta-cell">
+                <div class="meta-label">Próxima folga</div>
+                <div id="next-off-label" class="meta-val mono">Disponível em 14/12</div>
               </div>
             </div>
-            <div class="weather-right">
-              <div id="rain-badge" class="rain-chip">Chuva --%</div>
-              <span id="weather-feels" class="weather-feels">Sensação --°</span>
+          </div>
+
+          <div class="card">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="eyebrow">Esta Semana</span>
+              <span id="week-range-label" style="font-size: 11px; color: var(--text-secondary);">Seg a Dom</span>
+            </div>
+            <div id="week-strip" class="week-strip"></div>
+          </div>
+        </div>
+
+        <div id="supervisor-today-block" style="display: none;">
+          <div class="card">
+            <div class="hero-date-row">
+              <span id="sup-today-date-label" class="eyebrow">Terça, 8 de dezembro de 2026</span>
+              <span class="status-tag work">Painel Supervisão</span>
+            </div>
+            <h1 id="sup-avail-headline" class="hero-headline">0 analistas disponíveis</h1>
+            <p id="sup-avail-sub" class="hero-sub">Acompanhamento em tempo real da operação N3.</p>
+
+            <div class="seg-grid" style="margin-bottom: 14px;">
+              <button type="button" class="seg-btn active" data-team-scope="mine">Minha Equipe</button>
+              <button type="button" class="seg-btn" data-team-scope="all">Geral (Todas Turmas)</button>
+            </div>
+
+            <div class="hero-meta-grid">
+              <div class="meta-cell">
+                <div class="meta-label">Em Operação Hoje</div>
+                <div id="sup-working-count" class="meta-val mono">0</div>
+              </div>
+              <div class="meta-cell">
+                <div class="meta-label">Folga / Férias / Ausente</div>
+                <div id="sup-off-count" class="meta-val mono">0</div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="card">
-          <div class="week-head">
-            <div class="eyebrow">Esta semana</div>
-            <span class="week-key"><i class="week-pip"></i>Presencial</span>
+          <div class="card">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span class="eyebrow">Disponibilidade no Dia</span>
+              <span style="font-size: 11px; color: var(--text-secondary);">Toque para gerenciar</span>
+            </div>
+            <div id="sup-analysts-list"></div>
           </div>
-          <div id="week-strip" class="week-strip"></div>
         </div>
 
         <div class="card">
+          <div class="weather-row">
+            <div class="weather-info">
+              <div id="weather-city" class="eyebrow">São Paulo • Previsão</div>
+              <div class="weather-main">
+                <span id="weather-temp" class="weather-temp mono">--°</span>
+                <span id="weather-desc" class="weather-desc">Carregando clima...</span>
+              </div>
+            </div>
+            <div id="rain-badge" class="rain-chip">Chuva --%</div>
+          </div>
+        </div>
+
+        <div id="analyst-tomorrow-card" class="card">
           <div class="tomorrow-row">
             <div class="tomorrow-info">
               <div class="eyebrow">Amanhã</div>
-              <div id="tomorrow-summary" style="font-size: 15px; font-weight: 700; margin-top: 4px;">Disponível a partir do dia 14/12</div>
-              <div id="tomorrow-mode" style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">Aguardando início do ciclo</div>
+              <div id="tomorrow-summary" style="font-size: 14.5px; font-weight: 700; margin-top: 4px;">Disponível a partir do dia 14/12</div>
+              <div id="tomorrow-mode" style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;">Início da escala em 14 de dezembro</div>
             </div>
-            <button id="edit-today-btn" class="icon-btn" aria-label="Editar dia de hoje">
+            <button id="edit-today-btn" class="icon-btn" aria-label="Registrar ocorrência hoje">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
               </svg>
@@ -134,6 +1281,11 @@
       </section>
 
       <section id="view-calendar" class="view">
+        <div id="sup-cal-selector-card" class="card" style="display: none;">
+          <div class="eyebrow" style="margin-bottom: 8px;">Visualizar Escala de</div>
+          <select id="sup-cal-analyst-select" class="input-box"></select>
+        </div>
+
         <div class="card">
           <div class="cal-header">
             <h2 id="cal-month-title" class="cal-title">Dezembro 2026</h2>
@@ -155,234 +1307,105 @@
           <div class="legend-bar">
             <span class="legend-item"><span class="legend-swatch" style="background: var(--brand);"></span>Trabalho</span>
             <span class="legend-item"><span class="legend-swatch" style="background: #E11D48;"></span>Folga</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: #D97706;"></span>Feriado</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: #0284C7;"></span>Facultativo</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #0D9488;"></span>Férias</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #EA580C;"></span>Afastado</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #7C3AED;"></span>Atestado</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #DC2626;"></span>Falta</span>
           </div>
         </div>
       </section>
 
-      <section id="view-hours" class="view">
-        <div class="card">
-          <label class="field-label" for="hours-month" style="margin-top: 0;">Período</label>
-          <select id="hours-month" class="input-box"></select>
+      <section id="view-occurrences" class="view">
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="eyebrow">Saldo de Extras</div>
+            <div id="total-extra-val" class="stat-num mono">00h 00m</div>
+          </div>
+          <div class="stat-box">
+            <div class="eyebrow" id="third-stat-label">Pendentes</div>
+            <div id="total-pending-val" class="stat-num mono">0</div>
+          </div>
         </div>
 
         <div class="stat-grid">
-          <div class="stat-box net-box">
-            <div class="eyebrow">Saldo líquido</div>
-            <div id="net-val" class="stat-num mono">+00h 00m</div>
-          </div>
-          <div class="stat-box">
-            <div class="eyebrow">Créditos</div>
-            <div id="credit-val" class="stat-num mono">00h 00m</div>
-          </div>
-          <div class="stat-box">
-            <div class="eyebrow">Débitos</div>
-            <div id="debit-val" class="stat-num mono">00h 00m</div>
-          </div>
           <div class="stat-box">
             <div class="eyebrow">Dias Trabalhados</div>
-            <div id="total-work-days" class="stat-num mono">0</div>
+            <div id="total-work-days" class="stat-num mono">274</div>
           </div>
           <div class="stat-box">
-            <div class="eyebrow">Folgas no Período</div>
-            <div id="total-off-days" class="stat-num mono">0</div>
+            <div class="eyebrow">Folgas no Ciclo</div>
+            <div id="total-off-days" class="stat-num mono">109</div>
+          </div>
+        </div>
+
+        <div id="supervisor-filter-card" class="card" style="display: none;">
+          <div class="eyebrow" style="margin-bottom: 8px;">Filtro da Supervisão</div>
+          <div id="sup-filter-grid" class="seg-grid three">
+            <button type="button" class="seg-btn active" data-sup-filter="Pendente">Pendentes</button>
+            <button type="button" class="seg-btn" data-sup-filter="Todas">Todas</button>
+            <button type="button" class="seg-btn" data-sup-filter="Aprovado">Aprovadas</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="eyebrow" style="margin-bottom: 8px;">Lançamentos</div>
-          <div id="extra-list"></div>
-          <button id="export-hours-btn" class="btn btn-primary" style="margin-top: 14px;">Exportar resumo para conferência de ponto</button>
+          <div class="eyebrow" id="ocr-list-title" style="margin-bottom: 8px;">Ocorrências e Horas Extras</div>
+          <div id="occurrences-list">
+            <p style="font-size: 13px; color: var(--text-secondary); padding: 8px 0;">Nenhum registro encontrado. Toque em qualquer dia no calendário para lançar.</p>
+          </div>
         </div>
       </section>
 
       <section id="view-settings" class="view">
         <div class="card">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-            <div class="eyebrow">Escala Vinculada</div>
-            <span class="lock-pill">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              Bloqueada
-            </span>
+          <div class="eyebrow">Turma Padrão na Escala</div>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Alterne entre as escalas do time de relato.</p>
+          <div id="settings-scale-grid" class="seg-grid three" style="margin-top: 12px;">
+            <button type="button" class="seg-btn" data-scale-select="1">Escala 1</button>
+            <button type="button" class="seg-btn" data-scale-select="2">Escala 2</button>
+            <button type="button" class="seg-btn" data-scale-select="3">Escala 3</button>
           </div>
-          <div id="locked-scale-display" style="font-size: 18px; font-weight: 700; margin-top: 6px;">Escala —</div>
-          <p style="font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; margin-bottom: 14px;">A visualização das demais escalas é restrita. Para alterar sua turma, solicite autorização à supervisão.</p>
-          <button type="button" id="open-unlock-modal-btn" class="btn btn-subtle">Solicitar alteração de escala</button>
         </div>
 
         <div class="card">
           <div class="eyebrow">Dias Presenciais (Vila Leopoldina)</div>
-          <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Selecione seus dias fixos no escritório. Finais de semana, feriados e o período de 25/12 a 03/01 são sempre Home Office.</p>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">Finais de semana, feriados e o período de 25/12 a 03/01 são sempre Home Office.</p>
           <div id="office-days-pills" class="weekday-pills"></div>
         </div>
 
         <div class="card">
-          <div class="eyebrow">Férias, Recesso e Afastamento</div>
-          <p style="font-size: 13px; color: var(--text-secondary); margin: 4px 0 12px;">Marque um intervalo de datas de uma só vez e veja o efeito nos dias trabalhados e folgas.</p>
-          <button id="open-batch-btn" class="btn btn-subtle">Simular e marcar período</button>
+          <div class="eyebrow" style="margin-bottom: 8px;">Conexão Google Sheets</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px;">Cole a URL do Web App do Apps Script para sincronizar usuários, escalas e ocorrências.</p>
+          <input type="url" id="settings-api-url" class="input-box mono" placeholder="https://script.google.com/macros/s/.../exec" style="font-size: 12px; margin-bottom: 8px;" />
+          <button type="button" id="save-settings-api-btn" class="btn btn-primary btn-sm" style="width: 100%;">Salvar e Sincronizar</button>
         </div>
 
         <div class="card">
-          <div class="eyebrow" style="margin-bottom: 12px;">Calendário & Notificações</div>
+          <div class="eyebrow" style="margin-bottom: 10px;">Exportar & Compartilhar</div>
           <div class="btn-stack">
-            <button id="export-ics-btn" class="btn btn-primary">Exportar para Agenda do Celular (.ics)</button>
-            <button id="share-wa-btn" class="btn">Compartilhar Escala do Mês no WhatsApp</button>
-            <button id="notify-btn" type="button" role="switch" aria-checked="false" class="switch-row">
-              <span>
-                <span class="switch-title">Notificações inteligentes</span>
-                <span class="switch-sub">Alertas de folgas, feriados, Natal e Ano Novo</span>
-              </span>
-              <span class="switch-track"><span class="switch-thumb"></span></span>
-            </button>
+            <button id="export-ics-btn" class="btn">Exportar para Agenda (.ics)</button>
+            <button id="share-wa-btn" class="btn btn-subtle">Compartilhar Folgas no WhatsApp</button>
+            <button id="logout-btn" class="btn btn-danger">Sair da Conta</button>
           </div>
         </div>
 
-        <div class="card">
-          <div class="eyebrow" style="margin-bottom: 12px;">Backup de Alterações</div>
-          <p id="backup-hint" class="backup-hint"></p>
-          <div class="btn-stack">
-            <button id="export-json-btn" class="btn btn-subtle">Salvar Backup (.json)</button>
-            <label class="btn btn-subtle" style="cursor: pointer;">
-              Restaurar Backup (.json)
-              <input type="file" id="import-json-input" accept=".json" style="display: none;" />
-            </label>
-            <button id="reset-btn" class="btn" style="color: var(--off-text);">Limpar Edições Manuais</button>
-          </div>
-        </div>
-
-        <div id="tech-footnote" class="tech-footnote">PicPay • Escala Relato (2026–2027)</div>
+        <div class="tech-footnote">PicPay - Time de Relato • N3 (2026–2027)</div>
       </section>
     </main>
 
-    <main id="gestao-main" style="display: none;">
-      <div class="card hero-card">
-        <div class="hero-glow"></div>
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
-          <span class="eyebrow">Painel Exclusivo da Gestão</span>
-          <span class="status-tag work">Controle Total</span>
-        </div>
-        <h1 class="hero-headline" style="font-size: 22px;">Cobertura e Escalas N3</h1>
-        <p class="hero-sub" style="margin-bottom: 14px;">Consulte quantos analistas estão ativos em qualquer data, gerencie o efetivo por escala e libere trocas.</p>
-
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <input type="date" id="gestao-date-input" class="input-box mono" min="2026-12-14" max="2027-12-31" />
-          <button type="button" id="gestao-today-btn" class="btn btn-subtle" style="width: auto; padding: 0 14px; height: 42px;">Hoje</button>
-        </div>
-      </div>
-
-      <div class="stat-grid">
-        <div class="stat-box">
-          <div class="eyebrow">Analistas Ativos</div>
-          <div id="gestao-active-count" class="stat-num mono net-pos">0</div>
-          <div id="gestao-coverage-pct" style="font-size: 11.5px; color: var(--text-secondary); margin-top: 2px;">0% da equipe</div>
-        </div>
-        <div class="stat-box">
-          <div class="eyebrow">Em Folga / Feriado</div>
-          <div id="gestao-off-count" class="stat-num mono net-neg">0</div>
-          <div id="gestao-total-team" style="font-size: 11.5px; color: var(--text-secondary); margin-top: 2px;">Total: 0 analistas</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="eyebrow" style="margin-bottom: 12px;">Status por Turma na Data</div>
-        <div id="gestao-scales-breakdown" class="btn-stack"></div>
-      </div>
-
-      <div class="card">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-          <div class="eyebrow">Calendário Geral de Cobertura</div>
-          <div class="cal-nav">
-            <button id="gestao-prev-month" class="icon-btn" aria-label="Mês anterior">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <button id="gestao-next-month" class="icon-btn" aria-label="Próximo mês">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-        </div>
-        <div id="gestao-cal-title" style="font-size: 15px; font-weight: 700; margin-bottom: 10px; text-transform: capitalize;">Dezembro 2026</div>
-        <div class="weekdays">
-          <span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span>
-        </div>
-        <div id="gestao-days-grid" class="days-grid"></div>
-        <p style="font-size: 11.5px; color: var(--text-secondary); margin-top: 10px;">O número menor em cada dia indica quantos analistas trabalham naquela data. Toque no dia para inspecionar.</p>
-      </div>
-
-      <div class="card">
-        <div class="eyebrow" style="margin-bottom: 6px;">Efetivo Cadastrado por Escala</div>
-        <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 14px;">Informe a quantidade de analistas (e opcionalmente os nomes separados por vírgula) em cada escala.</p>
-
-        <div class="gestao-roster-group">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <strong style="font-size: 14px;">Escala 1</strong>
-            <div style="display: flex; align-items: center; gap: 6px;">
-              <span style="font-size: 12px; color: var(--text-secondary);">Qtd:</span>
-              <input type="number" id="roster-count-1" class="input-box mono" min="0" max="99" style="width: 72px; height: 36px; text-align: center;" />
-            </div>
-          </div>
-          <input type="text" id="roster-names-1" class="input-box" placeholder="Nomes opcionais (ex: Ana, Bruno, Carlos)" style="height: 38px; font-size: 13px;" />
-        </div>
-
-        <div class="gestao-roster-group" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-hairline);">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <strong style="font-size: 14px;">Escala 2</strong>
-            <div style="display: flex; align-items: center; gap: 6px;">
-              <span style="font-size: 12px; color: var(--text-secondary);">Qtd:</span>
-              <input type="number" id="roster-count-2" class="input-box mono" min="0" max="99" style="width: 72px; height: 36px; text-align: center;" />
-            </div>
-          </div>
-          <input type="text" id="roster-names-2" class="input-box" placeholder="Nomes opcionais (ex: Daniela, Eduardo)" style="height: 38px; font-size: 13px;" />
-        </div>
-
-        <div class="gestao-roster-group" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-hairline);">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <strong style="font-size: 14px;">Escala 3</strong>
-            <div style="display: flex; align-items: center; gap: 6px;">
-              <span style="font-size: 12px; color: var(--text-secondary);">Qtd:</span>
-              <input type="number" id="roster-count-3" class="input-box mono" min="0" max="99" style="width: 72px; height: 36px; text-align: center;" />
-            </div>
-          </div>
-          <input type="text" id="roster-names-3" class="input-box" placeholder="Nomes opcionais (ex: Vinícius, Fernanda)" style="height: 38px; font-size: 13px;" />
-        </div>
-
-        <button type="button" id="save-roster-btn" class="btn btn-primary" style="margin-top: 16px;">Salvar Efetivo da Equipe</button>
-      </div>
-
-      <div class="card">
-        <div class="eyebrow" style="margin-bottom: 6px;">Liberar Troca de Escala</div>
-        <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 12px;">Insira o código de 6 dígitos enviado pelo analista para gerar a contra-senha de liberação, ou copie o link direto de desbloqueio.</p>
-
-        <div style="display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 12px;">
-          <input type="text" id="gestao-req-code" class="input-box mono" maxlength="6" placeholder="Código do analista (6 dígitos)" />
-          <button type="button" id="gestao-gen-pin-btn" class="btn btn-primary" style="width: auto; padding: 0 16px;">Gerar Liberação</button>
-        </div>
-
-        <div id="gestao-pin-result" class="batch-preview" style="display: none; margin-top: 0; margin-bottom: 12px; text-align: center;">
-          <div style="font-size: 11.5px; color: var(--text-secondary);">Envie este código de liberação ao analista:</div>
-          <div id="gestao-pin-value" class="mono" style="font-size: 26px; font-weight: 800; color: var(--brand-text); letter-spacing: 0.14em; margin: 4px 0;">000000</div>
-          <button type="button" id="copy-pin-btn" class="btn btn-subtle" style="height: 36px; min-height: 36px; font-size: 12.5px;">Copiar código</button>
-        </div>
-
-        <button type="button" id="copy-magic-unlock-btn" class="btn btn-subtle">Copiar Link Direto de Desbloqueio</button>
-      </div>
-
-      <button type="button" id="exit-gestao-btn" class="btn" style="margin-bottom: 18px;">Abrir Visão do Analista</button>
-    </main>
-
-    <nav class="bottom-nav" id="analyst-nav">
+    <nav class="bottom-nav">
       <div class="bottom-nav-inner">
         <button class="nav-item active" data-target="today">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span>Hoje</span>
+          <span id="nav-today-label">Hoje</span>
         </button>
         <button class="nav-item" data-target="calendar">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
           <span>Escala</span>
         </button>
-        <button class="nav-item" data-target="hours">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-          <span>Horas</span>
+        <button class="nav-item" data-target="occurrences">
+          <span id="nav-ocr-badge" class="nav-badge">0</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span id="nav-ocr-label">Registros</span>
         </button>
         <button class="nav-item" data-target="settings">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -392,90 +1415,25 @@
     </nav>
   </div>
 
-  <div id="onboarding-modal" class="modal-backdrop">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="eyebrow" style="margin-bottom: 6px;">PicPay • Escala Relato</div>
-      <h3 style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px;">Selecione a sua escala</h3>
-      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">Atenção: a escolha é <b>definitiva</b>. Após confirmar, você verá apenas a sua escala e qualquer alteração exigirá autorização da gestão.</p>
-
-      <div class="btn-stack" style="margin-bottom: 16px;">
-        <button type="button" class="scale-option-card" data-onboard-scale="1">
-          <div>
-            <div style="font-size: 15px; font-weight: 700;">Escala 1</div>
-            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Folga inicial: 19 e 20/12 • Ciclo 5x2</div>
-          </div>
-          <span class="scale-badge">Turma 1</span>
-        </button>
-
-        <button type="button" class="scale-option-card" data-onboard-scale="2">
-          <div>
-            <div style="font-size: 15px; font-weight: 700;">Escala 2</div>
-            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Folga inicial: 20 e 21/12 • Ciclo 5x2</div>
-          </div>
-          <span class="scale-badge">Turma 2</span>
-        </button>
-
-        <button type="button" class="scale-option-card" data-onboard-scale="3">
-          <div>
-            <div style="font-size: 15px; font-weight: 700;">Escala 3</div>
-            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Folga inicial: 18 e 19/12 • Ciclo 5x2</div>
-          </div>
-          <span class="scale-badge">Turma 3</span>
-        </button>
-      </div>
-
-      <button type="button" id="confirm-onboard-btn" class="btn btn-primary" disabled style="opacity: 0.45;">Confirmar e Bloquear Escala</button>
-    </div>
-  </div>
-
-  <div id="unlock-modal" class="modal-backdrop">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
-        <div class="eyebrow">Autorização Necessária</div>
-        <button id="close-unlock-modal" class="icon-btn" aria-label="Fechar">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 6px;">Comunique a gestão</h3>
-      <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
-        Cada analista possui acesso apenas à própria escala. Envie seu código de solicitação abaixo para a gestão gerar sua chave de liberação.
-      </p>
-
-      <div class="batch-preview" style="margin-top: 0; margin-bottom: 14px; text-align: center;">
-        <div style="font-size: 11.5px; color: var(--text-secondary);">Seu código de solicitação:</div>
-        <div id="analyst-request-code" class="mono" style="font-size: 26px; font-weight: 800; letter-spacing: 0.14em; margin: 4px 0; color: var(--text-primary);">000000</div>
-        <button type="button" id="copy-request-msg-btn" class="btn btn-subtle" style="height: 36px; min-height: 36px; font-size: 12.5px;">Copiar solicitação para enviar à gestão</button>
-      </div>
-
-      <div id="token-verify-box" style="padding-top: 14px; border-top: 1px solid var(--border-hairline);">
-        <label class="field-label" for="unlock-token-input" style="margin-top: 0;">Código de liberação recebido da gestão</label>
-        <div style="display: grid; grid-template-columns: 1fr auto; gap: 8px;">
-          <input type="text" id="unlock-token-input" class="input-box mono" maxlength="6" placeholder="6 dígitos" />
-          <button type="button" id="verify-token-btn" class="btn btn-primary" style="width: auto; padding: 0 18px;">Liberar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div id="day-modal" class="modal-backdrop">
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
-        <h3 id="modal-date-title" style="font-size: 18px; font-weight: 700;">14 de Dezembro de 2026</h3>
+        <h3 id="modal-date-title" style="font-size: 17px; font-weight: 700;">14 de Dezembro de 2026</h3>
         <button id="close-modal" class="icon-btn" aria-label="Fechar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <p id="modal-base-info" style="font-size: 12px; color: var(--text-secondary);">Escala base: Trabalho</p>
 
-      <label class="field-label">Status do Dia</label>
-      <div id="status-options" class="seg-grid">
+      <label class="field-label">Status / Ocorrência do Dia</label>
+      <div id="status-options" class="seg-grid three">
         <button type="button" class="seg-btn" data-status="work">Trabalho</button>
         <button type="button" class="seg-btn" data-status="off">Folga</button>
+        <button type="button" class="seg-btn" data-status="sick">Atestado</button>
+        <button type="button" class="seg-btn" data-status="absent">Falta</button>
         <button type="button" class="seg-btn" data-status="holiday">Feriado</button>
-        <button type="button" class="seg-btn" data-status="optional">Ponto Facultativo</button>
+        <button type="button" class="seg-btn" data-status="optional">Facultativo</button>
       </div>
 
       <label class="field-label">Modalidade</label>
@@ -485,68 +1443,99 @@
         <button type="button" class="seg-btn" data-mode="office">Presencial</button>
       </div>
 
+      <label class="field-label">Troca Rápida com Outra Data (Opcional)</label>
+      <input type="date" id="swap-date-input" class="input-box mono" min="2026-12-14" max="2027-12-31" />
+
       <label class="field-label">Horas Extras Realizadas</label>
       <div class="extra-inputs">
-        <input type="number" id="extra-hours" class="input-box mono" min="0" max="24" placeholder="Horas (ex: 2)" />
-        <input type="number" id="extra-mins" class="input-box mono" min="0" max="59" step="5" placeholder="Min (ex: 30)" />
-        <button type="button" id="full-day-extra-btn" class="quick-day-btn">Dia todo (+8h)</button>
+        <input type="number" id="extra-hours" class="input-box mono" min="0" max="24" placeholder="Horas" />
+        <input type="number" id="extra-mins" class="input-box mono" min="0" max="59" step="5" placeholder="Minutos" />
+        <button type="button" id="full-day-extra-btn" class="quick-day-btn">+8h (Dia todo)</button>
       </div>
 
-      <label class="field-label">Saída Antecipada ou Compensação (débito)</label>
-      <div class="extra-inputs">
-        <input type="number" id="debit-hours" class="input-box mono" min="0" max="24" placeholder="Horas (ex: 1)" />
-        <input type="number" id="debit-mins" class="input-box mono" min="0" max="59" step="5" placeholder="Min (ex: 30)" />
+      <label class="field-label">Observações / Justificativa</label>
+      <textarea id="day-note" class="input-box" placeholder="Ex: Atestado médico, troca com colega, cobertura..."></textarea>
+
+      <div class="switch-row">
+        <div style="min-width: 0; flex: 1;">
+          <div style="font-size: 13px; font-weight: 700;">Transmitir para supervisão</div>
+          <div style="font-size: 11.5px; color: var(--text-secondary);">Notifica no app e grava na planilha</div>
+        </div>
+        <input type="checkbox" id="notify-sup-switch" class="switch-input" />
       </div>
 
-      <label class="field-label">Observações ou Trocas</label>
-      <textarea id="day-note" class="input-box" placeholder="Ex: Troca com colega, plantão, cobertura..."></textarea>
-
-      <button type="button" id="swap-toggle-btn" class="btn btn-subtle" style="margin-top: 12px;">Trocar este dia com outra data</button>
-      <div id="swap-panel" class="swap-panel">
-        <label class="field-label" for="swap-date" style="margin-top: 0;">Data da troca</label>
-        <input type="date" id="swap-date" class="input-box mono" min="2026-12-14" max="2027-12-31" />
-        <button type="button" id="swap-confirm-btn" class="btn btn-primary" style="margin-top: 10px;">Confirmar troca</button>
-        <button type="button" id="swap-share-btn" class="btn" style="margin-top: 8px;">Confirmar e enviar no WhatsApp</button>
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 18px;">
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 16px;">
         <button type="button" id="clear-day-btn" class="btn btn-subtle">Limpar</button>
-        <button type="button" id="save-day-btn" class="btn btn-primary">Salvar Alterações</button>
+        <button type="button" id="save-day-btn" class="btn btn-primary">Salvar</button>
       </div>
     </div>
   </div>
 
-  <div id="batch-modal" class="modal-backdrop">
+  <div id="sup-manage-modal" class="modal-backdrop">
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Marcar período</h3>
-      <p style="font-size: 13px; color: var(--text-secondary);">Dias de trabalho no intervalo viram folga. Feriados e folgas já existentes não mudam.</p>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+        <h3 id="sup-mgr-title" style="font-size: 17px; font-weight: 700;">Gerenciar Analista</h3>
+        <button id="close-sup-mgr" class="icon-btn" aria-label="Fechar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="sup-mgr-subtitle" style="font-size: 12px; color: var(--text-secondary);">As alterações atualizam diretamente o app do analista.</p>
 
-      <label class="field-label">Tipo</label>
-      <div id="batch-kinds" class="seg-grid three">
-        <button type="button" class="seg-btn active" data-batch-kind="Férias">Férias</button>
-        <button type="button" class="seg-btn" data-batch-kind="Recesso">Recesso</button>
-        <button type="button" class="seg-btn" data-batch-kind="Afastamento">Afastamento</button>
+      <label class="field-label">Ação Administrativa</label>
+      <div id="sup-action-grid" class="seg-grid">
+        <button type="button" class="seg-btn active" data-sup-act="Ajuste Pontual">Ajustar Dia/Período</button>
+        <button type="button" class="seg-btn" data-sup-act="Troca de Escala">Mudar Turma (Escala)</button>
+        <button type="button" class="seg-btn" data-sup-act="Ferias">Lançar Férias</button>
+        <button type="button" class="seg-btn" data-sup-act="Afastamento">Afastamento</button>
+        <button type="button" class="seg-btn" data-sup-act="Demissao">Demissão / Corte</button>
+        <button type="button" class="seg-btn" data-sup-act="Reativar">Reativar Cadastro</button>
       </div>
 
-      <div class="row-actions" style="margin-top: 4px;">
-        <div>
-          <label class="field-label" for="batch-start">Início</label>
-          <input type="date" id="batch-start" class="input-box mono" min="2026-12-14" max="2027-12-31" />
+      <div id="sup-turma-block" style="display: none;">
+        <label class="field-label">Nova Turma da Escala</label>
+        <div id="sup-turma-grid" class="seg-grid three">
+          <button type="button" class="seg-btn" data-new-turma="1">Escala 1</button>
+          <button type="button" class="seg-btn" data-new-turma="2">Escala 2</button>
+          <button type="button" class="seg-btn active" data-new-turma="3">Escala 3</button>
         </div>
-        <div>
-          <label class="field-label" for="batch-end">Fim</label>
-          <input type="date" id="batch-end" class="input-box mono" min="2026-12-14" max="2027-12-31" />
+      </div>
+
+      <div id="sup-dates-block">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div>
+            <label class="field-label" id="sup-start-label">Data Início / Corte</label>
+            <input type="date" id="sup-date-start" class="input-box mono" />
+          </div>
+          <div id="sup-end-wrap">
+            <label class="field-label">Data Fim</label>
+            <input type="date" id="sup-date-end" class="input-box mono" />
+          </div>
         </div>
       </div>
 
-      <div id="batch-preview" class="batch-preview"></div>
+      <div id="sup-pontual-block">
+        <label class="field-label">Novo Status na Escala</label>
+        <div id="sup-status-grid" class="seg-grid three">
+          <button type="button" class="seg-btn active" data-sup-status="work">Trabalho</button>
+          <button type="button" class="seg-btn" data-sup-status="off">Folga</button>
+          <button type="button" class="seg-btn" data-sup-status="sick">Atestado</button>
+        </div>
 
-      <div class="row-actions" style="margin-top: 16px;">
-        <button type="button" id="batch-clear-btn" class="btn btn-subtle">Remover período</button>
-        <button type="button" id="batch-apply-btn" class="btn btn-primary">Aplicar período</button>
+        <label class="field-label">Modalidade</label>
+        <div id="sup-mode-grid" class="seg-grid three">
+          <button type="button" class="seg-btn active" data-sup-mode="auto">Automático</button>
+          <button type="button" class="seg-btn" data-sup-mode="home">Home Office</button>
+          <button type="button" class="seg-btn" data-sup-mode="office">Presencial</button>
+        </div>
       </div>
-      <button type="button" id="batch-close-btn" class="btn" style="margin-top: 8px;">Fechar</button>
+
+      <label class="field-label">Observação (Visível ao Analista)</label>
+      <textarea id="sup-mgr-obs" class="input-box" placeholder="Ex: Férias programadas, cobertura de turno, desligamento a partir de amanhã..."></textarea>
+
+      <div style="margin-top: 16px;">
+        <button type="button" id="save-sup-mgr-btn" class="btn btn-primary">Aplicar e Sincronizar no App do Analista</button>
+      </div>
     </div>
   </div>
 
@@ -554,13 +1543,1685 @@
     <div class="sheet">
       <div class="sheet-handle"></div>
       <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 6px;">Simular Data</h3>
-      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">Visualize a tela inicial e as notificações em qualquer dia de 2026 ou 2027.</p>
+      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">Visualize a tela inicial e disponibilidade em qualquer data.</p>
       <input type="date" id="sim-date-input" class="input-box mono" min="2026-12-01" max="2027-12-31" />
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px;">
         <button type="button" id="sim-reset-btn" class="btn btn-subtle">Voltar para Hoje</button>
-        <button type="button" id="sim-apply-btn" class="btn btn-primary">Aplicar Data</button>
+        <button type="button" id="sim-apply-btn" class="btn btn-primary">Aplicar</button>
       </div>
     </div>
   </div>
+
+  <script>
+    const SCALE_START_STR = "2026-12-14";
+
+    const DEFAULT_SCALES_DB = {
+      "1": {},
+      "2": {},
+      "3": {
+        "2026-12": { off: [18, 19, 25, 26, 27, 28], holiday: [25], optional: [] },
+        "2027-01": { off: [3, 8, 9, 16, 17, 18, 24, 29, 30], holiday: [1], optional: [] },
+        "2027-02": { off: [6, 7, 8, 14, 19, 20, 27, 28], holiday: [], optional: [8, 9] },
+        "2027-03": { off: [1, 7, 12, 13, 20, 21, 22, 28], holiday: [26], optional: [] },
+        "2027-04": { off: [2, 3, 10, 11, 12, 18, 23, 24], holiday: [21], optional: [] },
+        "2027-05": { off: [1, 2, 3, 9, 14, 15, 22, 23, 24, 30], holiday: [1], optional: [27] },
+        "2027-06": { off: [4, 5, 13, 14, 15, 20, 25, 26], holiday: [], optional: [] },
+        "2027-07": { off: [3, 4, 5, 11, 16, 17, 24, 25, 26], holiday: [], optional: [] },
+        "2027-08": { off: [1, 6, 7, 15, 16, 17, 22, 27, 28], holiday: [], optional: [] },
+        "2027-09": { off: [4, 5, 6, 12, 17, 18, 26, 27, 28], holiday: [7], optional: [] },
+        "2027-10": { off: [3, 8, 9, 17, 18, 19, 24, 29, 30], holiday: [12], optional: [] },
+        "2027-11": { off: [6, 7, 8, 14, 19, 20, 27, 28, 29], holiday: [2, 15, 20], optional: [] },
+        "2027-12": { off: [5, 10, 11, 18, 19, 20, 26, 31], holiday: [25], optional: [] }
+      }
+    };
+
+    const LOCAL_USERS_FALLBACK = {
+      "ana.queiroz@picpay.com": {
+        id: "USR-001",
+        nome: "Ana Queiroz",
+        email: "ana.queiroz@picpay.com",
+        senha: "12345",
+        perfil: "Supervisor",
+        escalaPadrao: "3",
+        primeiroAcesso: true,
+        supervisorResponsavel: "",
+        statusColaborador: "Ativo",
+        dataDesligamento: "",
+        diasPresenciais: ""
+      },
+      "vinicius.borges@picpay.com": {
+        id: "USR-002",
+        nome: "Vinícius Lima Borges",
+        email: "vinicius.borges@picpay.com",
+        senha: "12345",
+        perfil: "Analista",
+        escalaPadrao: "3",
+        primeiroAcesso: false,
+        supervisorResponsavel: "ana.queiroz@picpay.com",
+        statusColaborador: "Ativo",
+        dataDesligamento: "",
+        diasPresenciais: "2,4"
+      }
+    };
+
+    const HOLIDAY_NAMES = {
+      "2026-12-25": "Natal",
+      "2027-01-01": "Confraternização Universal",
+      "2027-02-08": "Ponto Facultativo (Carnaval)",
+      "2027-02-09": "Ponto Facultativo (Carnaval)",
+      "2027-03-26": "Sexta-feira Santa",
+      "2027-04-21": "Tiradentes",
+      "2027-05-01": "Dia do Trabalho",
+      "2027-05-27": "Ponto Facultativo (Corpus Christi)",
+      "2027-09-07": "Independência do Brasil",
+      "2027-10-12": "Nossa Senhora Aparecida",
+      "2027-11-02": "Finados",
+      "2027-11-15": "Proclamação da República",
+      "2027-11-20": "Consciência Negra",
+      "2027-12-25": "Natal"
+    };
+
+    const STORAGE_KEY = "picpay_escala_n3_v6";
+    const WEEKDAYS_SHORT = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+    const MONTHS_PT = [
+      "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+      "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+    ];
+
+    let state = loadState();
+    let scalesDB = JSON.parse(JSON.stringify(DEFAULT_SCALES_DB));
+    let occurrencesDB = state.localOccurrences || [];
+    let adminAdjustmentsDB = state.localAdminAdjustments || [];
+    let analystsDB = state.localAnalysts || [LOCAL_USERS_FALLBACK["vinicius.borges@picpay.com"]];
+    let simulatedDateStr = null;
+    let viewYear = 2026;
+    let viewMonth = 11;
+    let editingDateStr = null;
+    let draftStatus = "work";
+    let draftMode = "auto";
+    let supFilter = "Pendente";
+    let teamScope = "mine";
+    let selectedCalAnalystEmail = "";
+    let managingAnalyst = null;
+    let supDraftAction = "Ajuste Pontual";
+    let supDraftTurma = "3";
+    let supDraftStatus = "work";
+    let supDraftMode = "auto";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.overridesByScale) parsed.overridesByScale = { "1": {}, "2": {}, "3": {} };
+          if (!parsed.localPasswords) parsed.localPasswords = {};
+          if (!parsed.localOccurrences) parsed.localOccurrences = [];
+          if (!parsed.localAdminAdjustments) parsed.localAdminAdjustments = [];
+          return parsed;
+        }
+      } catch (e) {}
+      return {
+        apiUrl: "",
+        currentUser: null,
+        selectedScale: "3",
+        overridesByScale: { "1": {}, "2": {}, "3": {} },
+        officeWeekdays: [2, 4],
+        theme: "light",
+        localPasswords: {},
+        localOccurrences: [],
+        localAdminAdjustments: [],
+        localAnalysts: [LOCAL_USERS_FALLBACK["vinicius.borges@picpay.com"]]
+      };
+    }
+
+    function saveState() {
+      state.localOccurrences = occurrencesDB;
+      state.localAdminAdjustments = adminAdjustmentsDB;
+      state.localAnalysts = analystsDB;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function isSupervisorUser() {
+      return state.currentUser && state.currentUser.perfil === "Supervisor";
+    }
+
+    function getActiveScaleId() {
+      if (isSupervisorUser() && selectedCalAnalystEmail) {
+        const target = analystsDB.find(a => a.email === selectedCalAnalystEmail);
+        if (target && target.escalaPadrao) return target.escalaPadrao;
+      }
+      return state.selectedScale || "3";
+    }
+
+    function getActiveOverrides() {
+      const id = getActiveScaleId();
+      if (!state.overridesByScale[id]) state.overridesByScale[id] = {};
+      return state.overridesByScale[id];
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function toDateStr(d) {
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function parseDateStr(str) {
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getActiveToday() {
+      if (simulatedDateStr) return parseDateStr(simulatedDateStr);
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    async function callApi(payload) {
+      if (!state.apiUrl) return null;
+      try {
+        const res = await fetch(state.apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      document.getElementById("meta-theme-color").setAttribute("content", isDark ? "#0B0E0C" : "#082316");
+    }
+
+    function isGlobalHomeOfficeDate(dateStr, dateObj, baseStatus) {
+      const dow = dateObj.getDay();
+      const month = dateObj.getMonth() + 1;
+      const day = dateObj.getDate();
+      if (dow === 0 || dow === 6) return true;
+      if (baseStatus === "holiday" || Boolean(HOLIDAY_NAMES[dateStr])) return true;
+      if ((month === 12 && day >= 25) || (month === 1 && day <= 3)) return true;
+      return false;
+    }
+
+    function getBaseDayInfoForScale(dateStr, scaleId) {
+      if (dateStr < SCALE_START_STR) {
+        return { status: "outside", label: "Escala disponível a partir de 14/12/2026" };
+      }
+      if (dateStr > "2027-12-31") {
+        return { status: "outside", label: "Fora do ciclo" };
+      }
+      const scaleMonths = scalesDB[scaleId] || {};
+      const ym = dateStr.slice(0, 7);
+      const day = Number(dateStr.slice(8, 10));
+      const cfg = scaleMonths[ym];
+      if (!cfg) {
+        return { status: "outside", label: "Escala ainda não cadastrada" };
+      }
+      if (cfg.holiday && cfg.holiday.includes(day)) {
+        return { status: "holiday", label: HOLIDAY_NAMES[dateStr] || "Feriado Nacional" };
+      }
+      if (cfg.optional && cfg.optional.includes(day)) {
+        return { status: "optional", label: HOLIDAY_NAMES[dateStr] || "Ponto Facultativo" };
+      }
+      if (cfg.off && cfg.off.includes(day)) {
+        return { status: "off", label: "Folga na escala" };
+      }
+      return { status: "work", label: "Dia de trabalho" };
+    }
+
+    function getAnalystDayStatus(analystObj, dateStr) {
+      if (analystObj.statusColaborador === "Demitido" && analystObj.dataDesligamento && dateStr >= analystObj.dataDesligamento) {
+        return { visible: false, status: "terminated", label: "Desligado", resolvedMode: "—", note: "" };
+      }
+
+      const scaleId = analystObj.escalaPadrao || "3";
+      const base = getBaseDayInfoForScale(dateStr, scaleId);
+      let status = base.status;
+      let modeOverride = "auto";
+      let note = "";
+
+      const matchingAdjs = adminAdjustmentsDB.filter(a =>
+        a.emailAnalista === analystObj.email &&
+        a.dataInicio &&
+        dateStr >= a.dataInicio &&
+        dateStr <= (a.dataFim || a.dataInicio)
+      );
+
+      if (matchingAdjs.length) {
+        const latest = matchingAdjs[matchingAdjs.length - 1];
+        if (latest.tipoAjuste === "Ferias") {
+          status = "vacation";
+          note = latest.observacao || "Férias programadas";
+        } else if (latest.tipoAjuste === "Afastamento") {
+          status = "leave";
+          note = latest.observacao || "Colaborador afastado";
+        } else {
+          if (latest.novoStatus) status = latest.novoStatus;
+          if (latest.novaModalidade) modeOverride = latest.novaModalidade;
+          if (latest.observacao) note = latest.observacao;
+        }
+      }
+
+      const matchingOcrs = occurrencesDB.filter(o =>
+        o.emailAnalista === analystObj.email &&
+        o.dataEscala === dateStr &&
+        o.statusSupervisao !== "Recusado"
+      );
+
+      if (matchingOcrs.length) {
+        const lastOcr = matchingOcrs[matchingOcrs.length - 1];
+        if (lastOcr.tipoOcorrencia === "Atestado") status = "sick";
+        else if (lastOcr.tipoOcorrencia === "Falta") status = "absent";
+        else if (lastOcr.tipoOcorrencia === "Folga") status = "off";
+        else if (lastOcr.tipoOcorrencia === "Trabalho") status = "work";
+        if (lastOcr.observacao) note = lastOcr.observacao;
+      }
+
+      const dateObj = parseDateStr(dateStr);
+      const dow = dateObj.getDay();
+      const presDays = String(analystObj.diasPresenciais || "2,4")
+        .split(",")
+        .map(s => Number(s.trim()))
+        .filter(n => !isNaN(n));
+
+      let resolvedMode = "—";
+      if (status === "work" || status === "optional") {
+        if (modeOverride === "office") resolvedMode = "Presencial • Vila Leopoldina";
+        else if (modeOverride === "home") resolvedMode = "Home Office";
+        else if (isGlobalHomeOfficeDate(dateStr, dateObj, base.status)) resolvedMode = "Home Office";
+        else resolvedMode = presDays.includes(dow) ? "Presencial • Vila Leopoldina" : "Home Office";
+      } else if (status === "vacation") {
+        resolvedMode = "Férias";
+      } else if (status === "leave") {
+        resolvedMode = "Afastado";
+      } else if (status === "sick") {
+        resolvedMode = "Atestado";
+      } else if (status === "absent") {
+        resolvedMode = "Falta";
+      }
+
+      return { visible: true, status, base, resolvedMode, note };
+    }
+
+    function getDayData(dateStr) {
+      if (isSupervisorUser() && selectedCalAnalystEmail) {
+        const target = analystsDB.find(a => a.email === selectedCalAnalystEmail);
+        if (target) {
+          const info = getAnalystDayStatus(target, dateStr);
+          return {
+            dateStr,
+            base: info.base || getBaseDayInfoForScale(dateStr, target.escalaPadrao || "3"),
+            status: info.status === "terminated" ? "outside" : info.status,
+            mode: "auto",
+            resolvedMode: info.resolvedMode,
+            extraMinutes: 0,
+            note: info.note
+          };
+        }
+      }
+
+      const scaleId = getActiveScaleId();
+      const base = getBaseDayInfoForScale(dateStr, scaleId);
+      const overrides = getActiveOverrides();
+      const ov = overrides[dateStr] || {};
+      let status = ov.status || base.status;
+      let mode = ov.mode || "auto";
+      let note = ov.note || "";
+
+      if (state.currentUser && !isSupervisorUser()) {
+        const adjs = adminAdjustmentsDB.filter(a =>
+          a.emailAnalista === state.currentUser.email &&
+          a.dataInicio &&
+          dateStr >= a.dataInicio &&
+          dateStr <= (a.dataFim || a.dataInicio)
+        );
+        if (adjs.length) {
+          const latest = adjs[adjs.length - 1];
+          if (latest.tipoAjuste === "Ferias") {
+            status = "vacation";
+            note = latest.observacao || "Férias";
+          } else if (latest.tipoAjuste === "Afastamento") {
+            status = "leave";
+            note = latest.observacao || "Afastamento";
+          } else {
+            if (latest.novoStatus) status = latest.novoStatus;
+            if (latest.novaModalidade) mode = latest.novaModalidade;
+            if (latest.observacao) note = latest.observacao;
+          }
+        }
+      }
+
+      const dateObj = parseDateStr(dateStr);
+      const dow = dateObj.getDay();
+      let resolvedMode = "—";
+      if (status === "work" || status === "optional") {
+        if (mode === "office") resolvedMode = "Presencial • Vila Leopoldina";
+        else if (mode === "home") resolvedMode = "Home Office";
+        else if (isGlobalHomeOfficeDate(dateStr, dateObj, base.status)) resolvedMode = "Home Office";
+        else resolvedMode = state.officeWeekdays.includes(dow) ? "Presencial • Vila Leopoldina" : "Home Office";
+      } else if (status === "vacation") {
+        resolvedMode = "Férias Programadas";
+      } else if (status === "leave") {
+        resolvedMode = "Afastamento";
+      } else if (status === "sick") {
+        resolvedMode = "Atestado Médico";
+      } else if (status === "absent") {
+        resolvedMode = "Falta Registrada";
+      }
+
+      return {
+        dateStr,
+        base,
+        status,
+        mode,
+        resolvedMode,
+        extraMinutes: ov.extraMinutes || 0,
+        note
+      };
+    }
+
+    function checkAuthGate() {
+      const loginEl = document.getElementById("login-screen");
+      const firstEl = document.getElementById("first-access-screen");
+      loginEl.classList.remove("open");
+      firstEl.classList.remove("open");
+
+      if (!state.currentUser) {
+        document.getElementById("login-api-url").value = state.apiUrl || "";
+        loginEl.classList.add("open");
+        return false;
+      }
+
+      if (state.currentUser.primeiroAcesso) {
+        document.getElementById("first-access-user-label").textContent =
+          `Olá, ${state.currentUser.nome}. Cadastre sua senha definitiva para continuar.`;
+        firstEl.classList.add("open");
+        return false;
+      }
+
+      return true;
+    }
+
+    async function syncFromSheet(silent) {
+      if (!state.apiUrl || !state.currentUser) return;
+      const resp = await callApi({
+        action: "getInitialData",
+        email: state.currentUser.email,
+        perfil: state.currentUser.perfil
+      });
+      if (resp && resp.ok) {
+        if (resp.scales) scalesDB = resp.scales;
+        if (Array.isArray(resp.occurrences)) occurrencesDB = resp.occurrences;
+        if (Array.isArray(resp.adminAdjustments)) adminAdjustmentsDB = resp.adminAdjustments;
+        if (Array.isArray(resp.analysts) && resp.analysts.length) analystsDB = resp.analysts;
+
+        if (resp.selfUser) {
+          if (resp.selfUser.statusColaborador === "Demitido" && resp.selfUser.dataDesligamento && toDateStr(getActiveToday()) >= resp.selfUser.dataDesligamento) {
+            state.currentUser = null;
+            saveState();
+            checkAuthGate();
+            showToast("Seu acesso foi encerrado conforme desligamento");
+            return;
+          }
+          if (resp.selfUser.escalaPadrao && resp.selfUser.escalaPadrao !== "Todas") {
+            state.selectedScale = resp.selfUser.escalaPadrao;
+            state.currentUser.escalaPadrao = resp.selfUser.escalaPadrao;
+          }
+        }
+
+        if (!isSupervisorUser()) {
+          occurrencesDB.forEach(o => {
+            if (o.emailAnalista === state.currentUser.email && o.dataEscala) {
+              const turma = o.turmaEscala || getActiveScaleId();
+              if (!state.overridesByScale[turma]) state.overridesByScale[turma] = {};
+              const mapType = { "Atestado": "sick", "Falta": "absent", "Folga": "off", "Trabalho": "work" };
+              const st = mapType[o.tipoOcorrencia];
+              if (st || o.horasExtrasMin > 0) {
+                const prev = state.overridesByScale[turma][o.dataEscala] || {};
+                state.overridesByScale[turma][o.dataEscala] = {
+                  status: st || prev.status,
+                  mode: prev.mode || "auto",
+                  extraMinutes: o.horasExtrasMin || prev.extraMinutes || 0,
+                  note: o.observacao || prev.note || ""
+                };
+              }
+            }
+          });
+        }
+
+        saveState();
+        refreshAllViews();
+        if (!silent) showToast("Sincronizado com Google Sheets");
+      } else if (!silent) {
+        showToast("Usando cache local (planilha offline)");
+      }
+    }
+
+    function updateHeaderAndRoleUI() {
+      const user = state.currentUser;
+      const isSup = isSupervisorUser();
+      const scaleId = getActiveScaleId();
+
+      document.getElementById("header-scale-label").textContent = isSup
+        ? "PicPay • Supervisão N3"
+        : `PicPay • Escala ${scaleId}`;
+      document.getElementById("header-user-label").textContent = user
+        ? `${user.nome} (${user.perfil})`
+        : "Time de Relato";
+
+      document.getElementById("settings-api-url").value = state.apiUrl || "";
+      document.querySelectorAll("#settings-scale-grid .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.scaleSelect === scaleId);
+      });
+
+      document.getElementById("analyst-today-block").style.display = isSup ? "none" : "block";
+      document.getElementById("analyst-tomorrow-card").style.display = isSup ? "none" : "block";
+      document.getElementById("supervisor-today-block").style.display = isSup ? "block" : "none";
+      document.getElementById("sup-cal-selector-card").style.display = isSup ? "block" : "none";
+      document.getElementById("supervisor-filter-card").style.display = isSup ? "block" : "none";
+
+      document.getElementById("nav-today-label").textContent = isSup ? "Equipe" : "Hoje";
+      document.getElementById("nav-ocr-label").textContent = isSup ? "Solicitações" : "Registros";
+      document.getElementById("ocr-list-title").textContent = isSup
+        ? "Solicitações dos Analistas"
+        : "Minhas Ocorrências e Extras";
+      document.getElementById("third-stat-label").textContent = isSup ? "Aguardando Análise" : "Pendentes";
+
+      if (isSup) {
+        const sel = document.getElementById("sup-cal-analyst-select");
+        const activeList = analystsDB.filter(a => !(a.statusColaborador === "Demitido" && a.dataDesligamento && toDateStr(getActiveToday()) >= a.dataDesligamento));
+        if (!selectedCalAnalystEmail && activeList.length) {
+          selectedCalAnalystEmail = activeList[0].email;
+        }
+        sel.innerHTML = activeList.map(a =>
+          `<option value="${a.email}" ${a.email === selectedCalAnalystEmail ? "selected" : ""}>${a.nome} • Escala ${a.escalaPadrao}</option>`
+        ).join("");
+      }
+
+      const pendingCount = occurrencesDB.filter(o => o.statusSupervisao === "Pendente").length;
+      const badge = document.getElementById("nav-ocr-badge");
+      badge.textContent = pendingCount;
+      badge.classList.toggle("show", pendingCount > 0);
+    }
+
+    function renderSupervisorTodayView() {
+      const today = getActiveToday();
+      const todayStr = toDateStr(today);
+      const weekdayName = WEEKDAYS_SHORT[today.getDay()];
+      document.getElementById("sup-today-date-label").textContent =
+        `${weekdayName}, ${today.getDate()} de ${MONTHS_PT[today.getMonth()].toLowerCase()} de ${today.getFullYear()}`;
+
+      const supEmail = state.currentUser ? state.currentUser.email : "";
+      let visibleAnalysts = analystsDB.filter(a => {
+        if (teamScope === "mine") {
+          return !a.supervisorResponsavel || a.supervisorResponsavel === supEmail;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("sup-analysts-list");
+      listEl.innerHTML = "";
+
+      let workingCount = 0;
+      let unavailableCount = 0;
+      let activeHeadcount = 0;
+
+      const statusBadgeMap = {
+        work: { cls: "work", label: "Disponível" },
+        off: { cls: "off", label: "Folga" },
+        vacation: { cls: "vacation", label: "Férias" },
+        leave: { cls: "leave", label: "Afastado" },
+        sick: { cls: "sick", label: "Atestado" },
+        absent: { cls: "absent", label: "Falta" },
+        holiday: { cls: "holiday", label: "Feriado" },
+        optional: { cls: "optional", label: "Facultativo" },
+        outside: { cls: "pending", label: "Inicia 14/12" }
+      };
+
+      visibleAnalysts.forEach(analyst => {
+        const info = getAnalystDayStatus(analyst, todayStr);
+        if (!info.visible) return;
+        activeHeadcount++;
+
+        if (info.status === "work" || info.status === "optional") {
+          workingCount++;
+        } else if (info.status !== "outside") {
+          unavailableCount++;
+        }
+
+        const badge = statusBadgeMap[info.status] || { cls: "pending", label: info.status };
+        const row = document.createElement("div");
+        row.className = "analyst-row";
+        row.innerHTML = `
+          <div style="min-width: 0; flex: 1;">
+            <div style="font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${analyst.nome}</div>
+            <div style="font-size: 11.5px; color: var(--text-secondary);">Escala ${analyst.escalaPadrao} • ${info.resolvedMode}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            <span class="status-tag ${badge.cls}">${badge.label}</span>
+            <button type="button" class="btn btn-subtle btn-sm">Gerenciar</button>
+          </div>
+        `;
+        row.querySelector("button").addEventListener("click", () => openSupManageModal(analyst));
+        listEl.appendChild(row);
+      });
+
+      if (activeHeadcount === 0) {
+        listEl.innerHTML = `<p style="font-size: 13px; color: var(--text-secondary); padding: 8px 0;">Nenhum analista ativo encontrado neste filtro.</p>`;
+      }
+
+      document.getElementById("sup-avail-headline").textContent =
+        todayStr < SCALE_START_STR
+          ? "Ciclo inicia em 14/12/2026"
+          : `${workingCount} ${workingCount === 1 ? "analista disponível" : "analistas disponíveis"}`;
+      document.getElementById("sup-avail-sub").textContent =
+        teamScope === "mine"
+          ? `Exibindo analistas sob sua supervisão (${activeHeadcount} ativos).`
+          : `Visão geral de todas as turmas (${activeHeadcount} ativos).`;
+      document.getElementById("sup-working-count").textContent = workingCount;
+      document.getElementById("sup-off-count").textContent = unavailableCount;
+    }
+
+    function renderTodayView() {
+      if (isSupervisorUser()) {
+        renderSupervisorTodayView();
+        return;
+      }
+
+      const today = getActiveToday();
+      const todayStr = toDateStr(today);
+      const data = getDayData(todayStr);
+      const isBeforeStart = todayStr < SCALE_START_STR;
+
+      const weekdayName = WEEKDAYS_SHORT[today.getDay()];
+      document.getElementById("today-date-label").textContent =
+        `${weekdayName}, ${today.getDate()} de ${MONTHS_PT[today.getMonth()].toLowerCase()} de ${today.getFullYear()}`;
+
+      const tag = document.getElementById("today-status-tag");
+      const headline = document.getElementById("today-headline");
+      const sub = document.getElementById("today-sub");
+
+      tag.className = "status-tag";
+      if (data.status === "work") {
+        tag.classList.add("work");
+        tag.textContent = "Expediente";
+        headline.textContent = "Você trabalha hoje";
+        sub.textContent = data.note ? `Nota: ${data.note}` : `Turno regular ativo na Escala ${getActiveScaleId()}.`;
+      } else if (data.status === "off") {
+        tag.classList.add("off");
+        tag.textContent = "Folga";
+        headline.textContent = "Hoje você folga";
+        sub.textContent = data.note ? `Nota: ${data.note}` : "Dia livre programado na sua escala.";
+      } else if (data.status === "vacation") {
+        tag.classList.add("vacation");
+        tag.textContent = "Férias";
+        headline.textContent = "Você está de férias";
+        sub.textContent = data.note ? `Obs: ${data.note}` : "Período de férias registrado pela supervisão.";
+      } else if (data.status === "leave") {
+        tag.classList.add("leave");
+        tag.textContent = "Afastado";
+        headline.textContent = "Afastamento registrado";
+        sub.textContent = data.note ? `Obs: ${data.note}` : "Status atualizado pela supervisão.";
+      } else if (data.status === "sick") {
+        tag.classList.add("sick");
+        tag.textContent = "Atestado";
+        headline.textContent = "Dia com atestado médico";
+        sub.textContent = data.note ? `Obs: ${data.note}` : "Ocorrência registrada na escala.";
+      } else if (data.status === "absent") {
+        tag.classList.add("absent");
+        tag.textContent = "Falta";
+        headline.textContent = "Falta registrada hoje";
+        sub.textContent = data.note ? `Obs: ${data.note}` : "Ausência registrada na escala.";
+      } else if (data.status === "holiday") {
+        tag.classList.add("holiday");
+        tag.textContent = "Feriado";
+        headline.textContent = "Hoje é feriado";
+        sub.textContent = HOLIDAY_NAMES[todayStr] || "Feriado nacional.";
+      } else if (data.status === "optional") {
+        tag.classList.add("optional");
+        tag.textContent = "Facultativo";
+        headline.textContent = "Ponto facultativo hoje";
+        sub.textContent = HOLIDAY_NAMES[todayStr] || "Consulte o alinhamento da operação.";
+      } else if (isBeforeStart) {
+        tag.classList.add("pending");
+        tag.textContent = "Inicia em 14/12";
+        headline.textContent = "Escala disponível a partir do dia 14/12";
+        const startObj = parseDateStr(SCALE_START_STR);
+        const diffDays = Math.round((startObj - today) / 86400000);
+        sub.textContent = diffDays === 1
+          ? "Sua escala começa amanhã, 14 de dezembro de 2026."
+          : `Faltam ${diffDays} dias para o início da escala (14/12/2026).`;
+      } else {
+        tag.classList.add("pending");
+        tag.textContent = `Escala ${getActiveScaleId()}`;
+        headline.textContent = "Escala sem dados cadastrados";
+        sub.textContent = "Selecione a Escala 3 ou atualize os dados na planilha.";
+      }
+
+      if (isBeforeStart && data.status === "outside") {
+        document.getElementById("today-mode").textContent = "Inicia em 14/12";
+        document.getElementById("next-off-label").textContent = "Disponível em 14/12";
+      } else {
+        document.getElementById("today-mode").textContent = data.resolvedMode;
+        const cursor = new Date(today);
+        cursor.setDate(cursor.getDate() + 1);
+        let nextOffText = "—";
+        for (let i = 1; i <= 45; i++) {
+          const s = toDateStr(cursor);
+          const info = getDayData(s);
+          if (info.status === "off" || info.status === "holiday" || info.status === "vacation") {
+            nextOffText = i === 1 ? "Amanhã" : `Em ${i} dias (${cursor.getDate()}/${pad(cursor.getMonth() + 1)})`;
+            break;
+          }
+          cursor.setDate(cursor.getDate() + 1);
+        }
+        document.getElementById("next-off-label").textContent = nextOffText;
+      }
+
+      const tmr = new Date(today);
+      tmr.setDate(tmr.getDate() + 1);
+      const tmrStr = toDateStr(tmr);
+      const tmrData = getDayData(tmrStr);
+      const mapLabel = {
+        work: "Dia de trabalho",
+        off: "Dia de folga",
+        vacation: "Férias",
+        leave: "Afastado",
+        sick: "Atestado médico",
+        absent: "Falta registrada",
+        holiday: "Feriado nacional",
+        optional: "Ponto facultativo",
+        outside: "Fora do ciclo"
+      };
+
+      if (tmrStr < SCALE_START_STR && tmrData.status === "outside") {
+        document.getElementById("tomorrow-summary").textContent = "Disponível a partir do dia 14/12";
+        document.getElementById("tomorrow-mode").textContent = "Início da escala em 14 de dezembro";
+      } else {
+        document.getElementById("tomorrow-summary").textContent =
+          `${mapLabel[tmrData.status]} (${tmr.getDate()}/${pad(tmr.getMonth() + 1)})`;
+        document.getElementById("tomorrow-mode").textContent =
+          tmrData.resolvedMode !== "—" ? tmrData.resolvedMode : "Sem expediente previsto";
+      }
+
+      renderWeekStrip(today);
+    }
+
+    function renderWeekStrip(refDate) {
+      const strip = document.getElementById("week-strip");
+      strip.innerHTML = "";
+      const dow = refDate.getDay();
+      const diffToMon = dow === 0 ? -6 : 1 - dow;
+      const monday = new Date(refDate);
+      monday.setDate(refDate.getDate() + diffToMon);
+      const todayStr = toDateStr(refDate);
+
+      const sunday = new Date(monday);
+      sunday.setDate(monday.getDate() + 6);
+      document.getElementById("week-range-label").textContent =
+        `${pad(monday.getDate())}/${pad(monday.getMonth() + 1)} – ${pad(sunday.getDate())}/${pad(sunday.getMonth() + 1)}`;
+
+      for (let i = 0; i < 7; i++) {
+        const cur = new Date(monday);
+        cur.setDate(monday.getDate() + i);
+        const s = toDateStr(cur);
+        const info = getDayData(s);
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = `week-day-pill ${info.status}`;
+        if (s === todayStr) pill.classList.add("today");
+        pill.innerHTML = `
+          <span class="wd-name">${WEEKDAYS_SHORT[cur.getDay()].slice(0, 3)}</span>
+          <span class="wd-num mono">${cur.getDate()}</span>
+          <span class="wd-dot"></span>
+        `;
+        pill.addEventListener("click", () => openDayModal(s));
+        strip.appendChild(pill);
+      }
+    }
+
+    function renderCalendar() {
+      document.getElementById("cal-month-title").textContent = `${MONTHS_PT[viewMonth]} ${viewYear}`;
+      const grid = document.getElementById("days-grid");
+      grid.innerHTML = "";
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const todayStr = toDateStr(getActiveToday());
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "day-cell empty";
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${viewYear}-${pad(viewMonth + 1)}-${pad(d)}`;
+        const info = getDayData(dateStr);
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = `day-cell ${info.status}`;
+        if (dateStr === todayStr) cell.classList.add("today");
+
+        const num = document.createElement("span");
+        num.className = "mono";
+        num.textContent = d;
+        cell.appendChild(num);
+
+        const dots = document.createElement("div");
+        dots.className = "day-indicators";
+        if (info.extraMinutes > 0) {
+          const dot = document.createElement("span");
+          dot.className = "ind-dot";
+          dots.appendChild(dot);
+        }
+        if (info.note) {
+          const dot = document.createElement("span");
+          dot.className = "ind-dot";
+          dots.appendChild(dot);
+        }
+        cell.appendChild(dots);
+
+        cell.addEventListener("click", () => {
+          if (isSupervisorUser() && selectedCalAnalystEmail) {
+            const target = analystsDB.find(a => a.email === selectedCalAnalystEmail);
+            if (target) openSupManageModal(target, dateStr);
+          } else {
+            openDayModal(dateStr);
+          }
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderOccurrencesAndStats() {
+      let totalExtraMins = 0;
+      let workCount = 0;
+      let offCount = 0;
+
+      const cur = new Date(2026, 11, 14);
+      const end = new Date(2027, 11, 31);
+      while (cur <= end) {
+        const s = toDateStr(cur);
+        const info = getDayData(s);
+        if (info.status === "work") workCount++;
+        if (info.status === "off") offCount++;
+        if (info.extraMinutes > 0) totalExtraMins += info.extraMinutes;
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      const pendingCount = occurrencesDB.filter(o => o.statusSupervisao === "Pendente").length;
+      const h = Math.floor(totalExtraMins / 60);
+      const m = totalExtraMins % 60;
+      document.getElementById("total-extra-val").textContent = `${pad(h)}h ${pad(m)}m`;
+      document.getElementById("total-pending-val").textContent = pendingCount;
+      document.getElementById("total-work-days").textContent = workCount;
+      document.getElementById("total-off-days").textContent = offCount;
+
+      const listEl = document.getElementById("occurrences-list");
+      const user = state.currentUser;
+      const isSup = isSupervisorUser();
+
+      let items = occurrencesDB.slice().reverse();
+      if (isSup && supFilter !== "Todas") {
+        items = items.filter(o => o.statusSupervisao === supFilter);
+      } else if (!isSup && user) {
+        items = items.filter(o => o.emailAnalista === user.email);
+      }
+
+      if (!items.length) {
+        listEl.innerHTML = `<p style="font-size: 13px; color: var(--text-secondary); padding: 8px 0;">Nenhuma ocorrência nesta visão.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      items.forEach(item => {
+        const dObj = item.dataEscala ? parseDateStr(item.dataEscala) : null;
+        const dateFormatted = dObj
+          ? `${pad(dObj.getDate())}/${pad(dObj.getMonth() + 1)}/${dObj.getFullYear()}`
+          : item.dataEscala;
+
+        const statusClass = item.statusSupervisao === "Aprovado"
+          ? "work"
+          : (item.statusSupervisao === "Recusado" ? "off" : "holiday");
+
+        const extraBadge = item.horasExtrasMin > 0
+          ? ` • +${pad(Math.floor(item.horasExtrasMin / 60))}h${pad(item.horasExtrasMin % 60)}`
+          : "";
+
+        const card = document.createElement("div");
+        card.className = "ocr-card";
+        card.innerHTML = `
+          <div class="ocr-top">
+            <div style="font-size: 13.5px; font-weight: 700;">${item.tipoOcorrencia}${extraBadge}</div>
+            <span class="status-tag ${statusClass}">${item.statusSupervisao}</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary);">
+            ${isSup ? `<strong>${item.nomeAnalista}</strong> (Escala ${item.turmaEscala}) • ` : ""}Data: <span class="mono">${dateFormatted}</span>
+          </div>
+          ${item.observacao ? `<div style="font-size: 12.5px; margin-top: 4px;">${item.observacao}</div>` : ""}
+          ${item.comentarioSupervisor ? `<div style="font-size: 12px; color: var(--brand-text); margin-top: 4px;">Retorno supervisão: ${item.comentarioSupervisor}</div>` : ""}
+        `;
+
+        if (isSup && item.statusSupervisao === "Pendente") {
+          const actions = document.createElement("div");
+          actions.className = "ocr-actions";
+          actions.innerHTML = `
+            <button type="button" class="btn btn-sm btn-danger" style="width: 100%;" data-rev="Recusado">Recusar</button>
+            <button type="button" class="btn btn-sm btn-primary" style="width: 100%;" data-rev="Aprovado">Aprovar</button>
+          `;
+          actions.querySelectorAll("button").forEach(btn => {
+            btn.addEventListener("click", async () => {
+              const decision = btn.dataset.rev;
+              item.statusSupervisao = decision;
+              saveState();
+              updateHeaderAndRoleUI();
+              renderOccurrencesAndStats();
+              showToast(`Ocorrência ${decision.toLowerCase()}`);
+              await callApi({
+                action: "reviewOccurrence",
+                id: item.id,
+                decision: decision,
+                comentario: decision === "Aprovado" ? "Validado pela supervisão" : "Revisar com supervisão"
+              });
+            });
+          });
+          card.appendChild(actions);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderOfficePills() {
+      const container = document.getElementById("office-days-pills");
+      container.innerHTML = "";
+      WEEKDAYS_SHORT.forEach((name, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wk-pill" + (state.officeWeekdays.includes(idx) ? " active" : "");
+        btn.textContent = name;
+        btn.addEventListener("click", () => {
+          if (state.officeWeekdays.includes(idx)) {
+            state.officeWeekdays = state.officeWeekdays.filter(d => d !== idx);
+          } else {
+            state.officeWeekdays.push(idx);
+          }
+          saveState();
+          renderOfficePills();
+          renderTodayView();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function refreshAllViews() {
+      updateHeaderAndRoleUI();
+      renderOfficePills();
+      renderTodayView();
+      renderCalendar();
+      renderOccurrencesAndStats();
+    }
+
+    function openSupManageModal(analyst, prefillDateStr) {
+      managingAnalyst = analyst;
+      const defaultDate = prefillDateStr || toDateStr(getActiveToday());
+      document.getElementById("sup-mgr-title").textContent = analyst.nome;
+      document.getElementById("sup-mgr-subtitle").textContent =
+        `Escala atual: Turma ${analyst.escalaPadrao} • Status: ${analyst.statusColaborador || "Ativo"}`;
+
+      supDraftAction = "Ajuste Pontual";
+      supDraftTurma = analyst.escalaPadrao || "3";
+      supDraftStatus = "work";
+      supDraftMode = "auto";
+
+      document.getElementById("sup-date-start").value = defaultDate;
+      document.getElementById("sup-date-end").value = defaultDate;
+      document.getElementById("sup-mgr-obs").value = "";
+      updateSupModalUI();
+
+      document.getElementById("sup-manage-modal").classList.add("open");
+    }
+
+    function updateSupModalUI() {
+      document.querySelectorAll("#sup-action-grid .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.supAct === supDraftAction);
+      });
+      document.querySelectorAll("#sup-turma-grid .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.newTurma === supDraftTurma);
+      });
+      document.querySelectorAll("#sup-status-grid .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.supStatus === supDraftStatus);
+      });
+      document.querySelectorAll("#sup-mode-grid .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.supMode === supDraftMode);
+      });
+
+      const isTurma = supDraftAction === "Troca de Escala";
+      const isDemissao = supDraftAction === "Demissão" || supDraftAction === "Demissao";
+      const isReativar = supDraftAction === "Reativar";
+      const isPontual = supDraftAction === "Ajuste Pontual";
+
+      document.getElementById("sup-turma-block").style.display = isTurma ? "block" : "none";
+      document.getElementById("sup-dates-block").style.display = (isTurma || isReativar) ? "none" : "block";
+      document.getElementById("sup-end-wrap").style.display = isDemissao ? "none" : "block";
+      document.getElementById("sup-pontual-block").style.display = isPontual ? "block" : "none";
+      document.getElementById("sup-start-label").textContent = isDemissao
+        ? "A partir de qual data não aparece mais"
+        : "Data Início";
+    }
+
+    function closeSupManageModal() {
+      document.getElementById("sup-manage-modal").classList.remove("open");
+      managingAnalyst = null;
+    }
+
+    function openDayModal(dateStr) {
+      editingDateStr = dateStr;
+      const d = parseDateStr(dateStr);
+      const info = getDayData(dateStr);
+
+      document.getElementById("modal-date-title").textContent =
+        `${d.getDate()} de ${MONTHS_PT[d.getMonth()]} de ${d.getFullYear()}`;
+      document.getElementById("modal-base-info").textContent =
+        `Escala ${getActiveScaleId()}: ${info.base.label}`;
+
+      draftStatus = info.status === "outside" ? "work" : info.status;
+      draftMode = info.mode;
+      updateModalButtons();
+
+      const h = Math.floor(info.extraMinutes / 60);
+      const m = info.extraMinutes % 60;
+      document.getElementById("extra-hours").value = h > 0 ? h : "";
+      document.getElementById("extra-mins").value = m > 0 ? m : "";
+      document.getElementById("full-day-extra-btn").classList.toggle("active", info.extraMinutes === 480);
+      document.getElementById("day-note").value = info.note;
+      document.getElementById("swap-date-input").value = "";
+      document.getElementById("notify-sup-switch").checked = (draftStatus === "sick" || draftStatus === "absent");
+
+      document.getElementById("day-modal").classList.add("open");
+    }
+
+    function updateModalButtons() {
+      document.querySelectorAll("#status-options .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.status === draftStatus);
+      });
+      document.querySelectorAll("#mode-options .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === draftMode);
+      });
+    }
+
+    function closeDayModal() {
+      document.getElementById("day-modal").classList.remove("open");
+      editingDateStr = null;
+    }
+
+    async function fetchWeather() {
+      const tempEl = document.getElementById("weather-temp");
+      const descEl = document.getElementById("weather-desc");
+      const rainEl = document.getElementById("rain-badge");
+      const cityEl = document.getElementById("weather-city");
+
+      const loadCoords = async (lat, lon, label) => {
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=precipitation_probability_max&timezone=America%2FSao_Paulo`;
+          const res = await fetch(url);
+          const json = await res.json();
+          const temp = Math.round(json.current.temperature_2m);
+          const rain = json.daily.precipitation_probability_max[0] ?? 0;
+          const code = json.current.weather_code;
+
+          const codeMap = {
+            0: "Céu limpo",
+            1: "Predomínio de sol",
+            2: "Parcialmente nublado",
+            3: "Nublado",
+            45: "Neblina",
+            51: "Garoa leve",
+            61: "Chuva leve",
+            63: "Chuva moderada",
+            65: "Chuva forte",
+            80: "Pancadas de chuva",
+            95: "Trovoadas"
+          };
+
+          cityEl.textContent = `${label} • Agora`;
+          tempEl.textContent = `${temp}°`;
+          descEl.textContent = codeMap[code] || "Tempo estável";
+          rainEl.textContent = rain >= 40 ? `Chuva ${rain}% • Guarda-chuva` : `Chuva ${rain}%`;
+          rainEl.classList.toggle("alert", rain >= 40);
+        } catch (e) {
+          descEl.textContent = "Previsão indisponível offline";
+        }
+      };
+
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          pos => loadCoords(pos.coords.latitude, pos.coords.longitude, "Localização atual"),
+          () => loadCoords(-23.5329, -46.7336, "Vila Leopoldina, SP"),
+          { timeout: 4000 }
+        );
+      } else {
+        loadCoords(-23.5329, -46.7336, "Vila Leopoldina, SP");
+      }
+    }
+
+    function exportICS() {
+      const scaleId = getActiveScaleId();
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//PicPay Time de Relato N3//Escala//PT-BR",
+        "CALSCALE:GREGORIAN"
+      ];
+
+      const cur = new Date(2026, 11, 14);
+      const end = new Date(2027, 11, 31);
+      while (cur <= end) {
+        const s = toDateStr(cur);
+        const info = getDayData(s);
+        const ymd = s.replace(/-/g, "");
+        const next = new Date(cur);
+        next.setDate(next.getDate() + 1);
+        const ymdNext = toDateStr(next).replace(/-/g, "");
+
+        const titleMap = {
+          work: `Trabalho (${info.resolvedMode})`,
+          off: "Folga",
+          vacation: "Férias",
+          leave: "Afastamento",
+          sick: "Atestado Médico",
+          absent: "Falta",
+          holiday: `Feriado • ${HOLIDAY_NAMES[s] || ""}`,
+          optional: "Ponto Facultativo"
+        };
+
+        lines.push("BEGIN:VEVENT");
+        lines.push(`UID:${ymd}-n3-escala-${scaleId}@picpay`);
+        lines.push(`DTSTART;VALUE=DATE:${ymd}`);
+        lines.push(`DTEND;VALUE=DATE:${ymdNext}`);
+        lines.push(`SUMMARY:${titleMap[info.status] || "Escala"}`);
+        if (info.note) {
+          lines.push(`DESCRIPTION:${info.note.replace(/?
+/g, " ")}`);
+        }
+        lines.push("END:VEVENT");
+
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("
+")], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `escala-${scaleId}-picpay-n3.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Arquivo .ics gerado");
+    }
+
+    function shareWhatsApp() {
+      const scaleId = getActiveScaleId();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const offDays = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const s = `${viewYear}-${pad(viewMonth + 1)}-${pad(d)}`;
+        const info = getDayData(s);
+        if (info.status === "off" || info.status === "holiday") {
+          offDays.push(`${pad(d)}/${pad(viewMonth + 1)}`);
+        }
+      }
+      const listText = offDays.length ? offDays.join(", ") : "Nenhuma folga mapeada";
+      const text = `*PicPay - Time de Relato N3 (Escala ${scaleId})*
+Folgas e feriados em *${MONTHS_PT[viewMonth]} ${viewYear}*:
+${listText}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    document.getElementById("toggle-api-setup-btn").addEventListener("click", () => {
+      const box = document.getElementById("api-setup-drawer");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+
+    document.getElementById("save-login-api-btn").addEventListener("click", () => {
+      state.apiUrl = document.getElementById("login-api-url").value.trim();
+      saveState();
+      showToast("URL da planilha salva");
+    });
+
+    document.getElementById("login-submit-btn").addEventListener("click", async () => {
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value.trim();
+      if (!email || !password) {
+        showToast("Preencha e-mail e senha");
+        return;
+      }
+
+      const btn = document.getElementById("login-submit-btn");
+      btn.textContent = "Entrando...";
+      btn.disabled = true;
+
+      let authenticatedUser = null;
+      if (state.apiUrl) {
+        const resp = await callApi({ action: "login", email, password });
+        if (resp && resp.ok && resp.user) {
+          authenticatedUser = resp.user;
+        } else if (resp && !resp.ok) {
+          btn.textContent = "Entrar";
+          btn.disabled = false;
+          showToast(resp.error || "Falha no login");
+          return;
+        }
+      }
+
+      if (!authenticatedUser) {
+        const localUser = LOCAL_USERS_FALLBACK[email];
+        const savedOverride = state.localPasswords[email];
+        const expectedPass = savedOverride ? savedOverride.senha : (localUser ? localUser.senha : null);
+        if (localUser && password === expectedPass) {
+          authenticatedUser = {
+            id: localUser.id,
+            nome: localUser.nome,
+            email: localUser.email,
+            perfil: localUser.perfil,
+            escalaPadrao: localUser.escalaPadrao,
+            primeiroAcesso: savedOverride ? false : localUser.primeiroAcesso
+          };
+        }
+      }
+
+      btn.textContent = "Entrar";
+      btn.disabled = false;
+
+      if (!authenticatedUser) {
+        showToast("E-mail ou senha inválidos");
+        return;
+      }
+
+      state.currentUser = authenticatedUser;
+      if (authenticatedUser.escalaPadrao && authenticatedUser.escalaPadrao !== "Todas") {
+        state.selectedScale = authenticatedUser.escalaPadrao;
+      }
+      saveState();
+
+      if (checkAuthGate()) {
+        await syncFromSheet(true);
+        refreshAllViews();
+        showToast(`Bem-vindo(a), ${authenticatedUser.nome}`);
+      }
+    });
+
+    document.getElementById("save-new-pass-btn").addEventListener("click", async () => {
+      const p1 = document.getElementById("new-pass-input").value.trim();
+      const p2 = document.getElementById("confirm-pass-input").value.trim();
+      if (p1.length < 6) {
+        showToast("Use pelo menos 6 caracteres");
+        return;
+      }
+      if (p1 !== p2) {
+        showToast("As senhas não coincidem");
+        return;
+      }
+
+      const email = state.currentUser.email;
+      const btn = document.getElementById("save-new-pass-btn");
+      btn.textContent = "Salvando...";
+      btn.disabled = true;
+
+      if (state.apiUrl) {
+        await callApi({ action: "changePassword", email, newPassword: p1 });
+      }
+
+      state.localPasswords[email] = { senha: p1 };
+      state.currentUser.primeiroAcesso = false;
+      saveState();
+
+      btn.textContent = "Salvar Senha e Entrar";
+      btn.disabled = false;
+
+      if (checkAuthGate()) {
+        await syncFromSheet(true);
+        refreshAllViews();
+        showToast("Nova senha cadastrada com sucesso");
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      state.currentUser = null;
+      saveState();
+      checkAuthGate();
+      showToast("Sessão encerrada");
+    });
+
+    document.querySelectorAll("[data-team-scope]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        teamScope = btn.dataset.teamScope;
+        document.querySelectorAll("[data-team-scope]").forEach(b => {
+          b.classList.toggle("active", b.dataset.teamScope === teamScope);
+        });
+        renderSupervisorTodayView();
+      });
+    });
+
+    document.getElementById("sup-cal-analyst-select").addEventListener("change", e => {
+      selectedCalAnalystEmail = e.target.value;
+      renderCalendar();
+    });
+
+    document.querySelectorAll("#sup-action-grid .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        supDraftAction = btn.dataset.supAct;
+        updateSupModalUI();
+      });
+    });
+
+    document.querySelectorAll("#sup-turma-grid .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        supDraftTurma = btn.dataset.newTurma;
+        updateSupModalUI();
+      });
+    });
+
+    document.querySelectorAll("#sup-status-grid .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        supDraftStatus = btn.dataset.supStatus;
+        updateSupModalUI();
+      });
+    });
+
+    document.querySelectorAll("#sup-mode-grid .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        supDraftMode = btn.dataset.supMode;
+        updateSupModalUI();
+      });
+    });
+
+    document.getElementById("close-sup-mgr").addEventListener("click", closeSupManageModal);
+    document.getElementById("sup-manage-modal").addEventListener("click", e => {
+      if (e.target.id === "sup-manage-modal") closeSupManageModal();
+    });
+
+    document.getElementById("save-sup-mgr-btn").addEventListener("click", async () => {
+      if (!managingAnalyst) return;
+      const dStart = document.getElementById("sup-date-start").value;
+      const dEnd = document.getElementById("sup-date-end").value || dStart;
+      const obs = document.getElementById("sup-mgr-obs").value.trim();
+
+      const btn = document.getElementById("save-sup-mgr-btn");
+      btn.textContent = "Aplicando...";
+      btn.disabled = true;
+
+      const targetRef = analystsDB.find(a => a.email === managingAnalyst.email);
+      if (targetRef) {
+        if (supDraftAction === "Troca de Escala") {
+          targetRef.escalaPadrao = supDraftTurma;
+        } else if (supDraftAction === "Demissao") {
+          targetRef.statusColaborador = "Demitido";
+          targetRef.dataDesligamento = dStart;
+        } else if (supDraftAction === "Reativar") {
+          targetRef.statusColaborador = "Ativo";
+          targetRef.dataDesligamento = "";
+        }
+      }
+
+      const payload = {
+        action: "adminManageAnalyst",
+        emailSupervisor: state.currentUser ? state.currentUser.email : "",
+        emailAnalista: managingAnalyst.email,
+        nomeAnalista: managingAnalyst.nome,
+        tipoAjuste: supDraftAction,
+        dataInicio: dStart,
+        dataFim: dEnd,
+        novoStatus: supDraftAction === "Ajuste Pontual" ? supDraftStatus : "",
+        novaModalidade: supDraftAction === "Ajuste Pontual" ? supDraftMode : "",
+        novaTurma: supDraftAction === "Troca de Escala" ? supDraftTurma : "",
+        observacao: obs
+      };
+
+      const apiRes = await callApi(payload);
+      if (supDraftAction !== "Troca de Escala" && supDraftAction !== "Reativar") {
+        if (apiRes && apiRes.ok && apiRes.adjustment) {
+          adminAdjustmentsDB.push(apiRes.adjustment);
+        } else {
+          adminAdjustmentsDB.push({
+            id: "ADJ-" + String(Date.now()).slice(-6),
+            dataRegistro: toDateStr(new Date()),
+            emailSupervisor: payload.emailSupervisor,
+            emailAnalista: payload.emailAnalista,
+            nomeAnalista: payload.nomeAnalista,
+            tipoAjuste: payload.tipoAjuste,
+            dataInicio: payload.dataInicio,
+            dataFim: payload.dataFim,
+            novoStatus: payload.novoStatus,
+            novaModalidade: payload.novaModalidade,
+            novaTurma: payload.novaTurma,
+            observacao: payload.observacao
+          });
+        }
+      }
+
+      saveState();
+      btn.textContent = "Aplicar e Sincronizar no App do Analista";
+      btn.disabled = false;
+      closeSupManageModal();
+      refreshAllViews();
+      showToast("Escala do analista atualizada");
+    });
+
+    document.querySelectorAll("[data-scale-select]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.scaleSelect;
+        state.selectedScale = chosen;
+        saveState();
+        refreshAllViews();
+        showToast(`Escala ${chosen} selecionada`);
+      });
+    });
+
+    document.querySelectorAll("[data-sup-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        supFilter = btn.dataset.supFilter;
+        document.querySelectorAll("[data-sup-filter]").forEach(b => {
+          b.classList.toggle("active", b.dataset.supFilter === supFilter);
+        });
+        renderOccurrencesAndStats();
+      });
+    });
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.target;
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.getElementById(`view-${target}`).classList.add("active");
+        if (target === "occurrences") renderOccurrencesAndStats();
+      });
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("sync-btn").addEventListener("click", () => {
+      syncFromSheet(false);
+    });
+
+    document.getElementById("save-settings-api-btn").addEventListener("click", async () => {
+      state.apiUrl = document.getElementById("settings-api-url").value.trim();
+      saveState();
+      await syncFromSheet(false);
+    });
+
+    function goPrevMonth() {
+      if (viewYear === 2026 && viewMonth === 11) return;
+      viewMonth--;
+      if (viewMonth < 0) {
+        viewMonth = 11;
+        viewYear--;
+      }
+      renderCalendar();
+    }
+
+    function goNextMonth() {
+      if (viewYear === 2027 && viewMonth === 11) return;
+      viewMonth++;
+      if (viewMonth > 11) {
+        viewMonth = 0;
+        viewYear++;
+      }
+      renderCalendar();
+    }
+
+    document.getElementById("prev-month").addEventListener("click", goPrevMonth);
+    document.getElementById("next-month").addEventListener("click", goNextMonth);
+
+    let touchStartX = 0;
+    const calGridEl = document.getElementById("days-grid");
+    calGridEl.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    calGridEl.addEventListener("touchend", e => {
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(deltaX) > 48) {
+        if (deltaX < 0) goNextMonth();
+        else goPrevMonth();
+      }
+    }, { passive: true });
+
+    document.querySelectorAll("#status-options .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        draftStatus = btn.dataset.status;
+        updateModalButtons();
+        if (draftStatus === "sick" || draftStatus === "absent") {
+          document.getElementById("notify-sup-switch").checked = true;
+        }
+      });
+    });
+
+    document.querySelectorAll("#mode-options .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        draftMode = btn.dataset.mode;
+        updateModalButtons();
+      });
+    });
+
+    document.getElementById("full-day-extra-btn").addEventListener("click", () => {
+      const btn = document.getElementById("full-day-extra-btn");
+      const active = btn.classList.toggle("active");
+      if (active) {
+        document.getElementById("extra-hours").value = 8;
+        document.getElementById("extra-mins").value = 0;
+      } else {
+        document.getElementById("extra-hours").value = "";
+        document.getElementById("extra-mins").value = "";
+      }
+    });
+
+    document.getElementById("save-day-btn").addEventListener("click", async () => {
+      if (!editingDateStr) return;
+      const h = Math.max(0, Number(document.getElementById("extra-hours").value) || 0);
+      const m = Math.max(0, Number(document.getElementById("extra-mins").value) || 0);
+      const extraMinutes = h * 60 + m;
+      const note = document.getElementById("day-note").value.trim();
+      const swapTargetStr = document.getElementById("swap-date-input").value;
+      const notifySup = document.getElementById("notify-sup-switch").checked;
+
+      const overrides = getActiveOverrides();
+
+      if (swapTargetStr && swapTargetStr !== editingDateStr) {
+        const infoA = getDayData(editingDateStr);
+        const infoB = getDayData(swapTargetStr);
+        const statusA = infoA.status === "outside" ? "work" : infoA.status;
+        const statusB = infoB.status === "outside" ? "work" : infoB.status;
+
+        overrides[editingDateStr] = {
+          status: statusB,
+          mode: draftMode,
+          extraMinutes,
+          note: note || `Troca com ${swapTargetStr.slice(8, 10)}/${swapTargetStr.slice(5, 7)}`
+        };
+        overrides[swapTargetStr] = {
+          status: statusA,
+          mode: infoB.mode,
+          extraMinutes: infoB.extraMinutes,
+          note: `Troca com ${editingDateStr.slice(8, 10)}/${editingDateStr.slice(5, 7)}`
+        };
+      } else {
+        overrides[editingDateStr] = {
+          status: draftStatus,
+          mode: draftMode,
+          extraMinutes,
+          note
+        };
+      }
+
+      const typeLabelMap = {
+        sick: "Atestado",
+        absent: "Falta",
+        off: "Folga",
+        work: extraMinutes > 0 ? "Hora Extra" : (swapTargetStr ? "Troca" : "Trabalho"),
+        holiday: "Feriado",
+        optional: "Ponto Facultativo"
+      };
+
+      const shouldRecordOccurrence = notifySup || draftStatus === "sick" || draftStatus === "absent" || extraMinutes > 0 || Boolean(swapTargetStr);
+
+      if (shouldRecordOccurrence && state.currentUser) {
+        const tipoFinal = (draftStatus === "sick")
+          ? "Atestado"
+          : (draftStatus === "absent" ? "Falta" : (swapTargetStr ? "Troca" : (extraMinutes > 0 ? "Hora Extra" : typeLabelMap[draftStatus])));
+
+        const dayInfoAfter = getDayData(editingDateStr);
+        const payload = {
+          action: "submitOccurrence",
+          dataEscala: editingDateStr,
+          emailAnalista: state.currentUser.email,
+          nomeAnalista: state.currentUser.nome,
+          turmaEscala: getActiveScaleId(),
+          tipoOcorrencia: tipoFinal,
+          horasExtrasMin: extraMinutes,
+          modalidade: dayInfoAfter.resolvedMode,
+          observacao: swapTargetStr
+            ? `${note ? note + " | " : ""}Troca entre ${editingDateStr} e ${swapTargetStr}`
+            : note,
+          notificarSupervisor: notifySup
+        };
+
+        const apiRes = await callApi(payload);
+        if (apiRes && apiRes.ok && apiRes.occurrence) {
+          occurrencesDB.push(apiRes.occurrence);
+        } else {
+          occurrencesDB.push({
+            id: "OCR-" + String(Date.now()).slice(-6),
+            dataRegistro: toDateStr(new Date()),
+            dataEscala: payload.dataEscala,
+            emailAnalista: payload.emailAnalista,
+            nomeAnalista: payload.nomeAnalista,
+            turmaEscala: payload.turmaEscala,
+            tipoOcorrencia: payload.tipoOcorrencia,
+            horasExtrasMin: payload.horasExtrasMin,
+            modalidade: payload.modalidade,
+            observacao: payload.observacao,
+            notificarSupervisor: notifySup ? "SIM" : "NÃO",
+            statusSupervisao: notifySup ? "Pendente" : "Apenas Registro",
+            dataValidacao: "",
+            comentarioSupervisor: ""
+          });
+        }
+      }
+
+      saveState();
+      closeDayModal();
+      refreshAllViews();
+      showToast(notifySup ? "Salvo e transmitido para supervisão" : "Alterações salvas");
+    });
+
+    document.getElementById("clear-day-btn").addEventListener("click", () => {
+      if (!editingDateStr) return;
+      const overrides = getActiveOverrides();
+      delete overrides[editingDateStr];
+      saveState();
+      closeDayModal();
+      refreshAllViews();
+      showToast("Data restaurada ao original");
+    });
+
+    document.getElementById("close-modal").addEventListener("click", closeDayModal);
+    document.getElementById("day-modal").addEventListener("click", e => {
+      if (e.target.id === "day-modal") closeDayModal();
+    });
+
+    document.getElementById("edit-today-btn").addEventListener("click", () => {
+      openDayModal(toDateStr(getActiveToday()));
+    });
+
+    document.getElementById("sim-toggle").addEventListener("click", () => {
+      document.getElementById("sim-date-input").value = toDateStr(getActiveToday());
+      document.getElementById("sim-modal").classList.add("open");
+    });
+
+    document.getElementById("sim-apply-btn").addEventListener("click", () => {
+      const val = document.getElementById("sim-date-input").value;
+      if (val) {
+        simulatedDateStr = val;
+        const d = parseDateStr(val);
+        viewYear = d.getFullYear();
+        viewMonth = d.getMonth();
+        document.getElementById("sim-toggle").classList.add("active");
+        document.getElementById("sim-label").textContent = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+        renderTodayView();
+        renderCalendar();
+      }
+      document.getElementById("sim-modal").classList.remove("open");
+    });
+
+    document.getElementById("sim-reset-btn").addEventListener("click", () => {
+      simulatedDateStr = null;
+      const now = getActiveToday();
+      viewYear = now.getFullYear();
+      viewMonth = now.getMonth();
+      document.getElementById("sim-toggle").classList.remove("active");
+      document.getElementById("sim-label").textContent = "Hoje";
+      renderTodayView();
+      renderCalendar();
+      document.getElementById("sim-modal").classList.remove("open");
+    });
+
+    document.getElementById("sim-modal").addEventListener("click", e => {
+      if (e.target.id === "sim-modal") document.getElementById("sim-modal").classList.remove("open");
+    });
+
+    document.getElementById("export-ics-btn").addEventListener("click", exportICS);
+    document.getElementById("share-wa-btn").addEventListener("click", shareWhatsApp);
+
+    function hidePreloader() {
+      const pre = document.getElementById("preloader");
+      if (pre && !pre.classList.contains("hidden")) {
+        pre.classList.add("hidden");
+        checkAuthGate();
+      }
+    }
+
+    async function initApp() {
+      applyTheme();
+      const now = getActiveToday();
+      if (now >= new Date(2026, 11, 1) && now <= new Date(2027, 11, 31)) {
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+      }
+      refreshAllViews();
+      fetchWeather();
+      if (state.currentUser && !state.currentUser.primeiroAcesso) {
+        await syncFromSheet(true);
+      }
+      setTimeout(hidePreloader, 1250);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+    setTimeout(hidePreloader, 2400);
+  </script>
 </body>
 </html>
