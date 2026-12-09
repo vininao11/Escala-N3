@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090D0B" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Escala N3 · PicPay Relato</title>
+  
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- GSAP Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="n3-logo-badge preloader-logo">
+        <span class="n3-text">N3</span>
+        <span class="picpay-dot"></span>
+      </div>
+      <h1 class="preloader-title">PicPay</h1>
+      <p class="preloader-subtitle">Operações · Equipe de Relato</p>
+      <div class="preloader-bar-track">
+        <div class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONBOARDING / ESCOLHA DEFINITIVA DE ESCALA -->
+  <div id="onboarding-screen" class="onboarding-overlay hidden">
+    <div class="onboarding-card">
+      <div class="n3-logo-badge">
+        <span class="n3-text">N3</span>
+        <span class="picpay-dot"></span>
+      </div>
+      <span class="eyebrow-tag">Configuração Inicial</span>
+      <h2>Vincular Escala Operacional</h2>
+      <p class="onboarding-desc">
+        Selecione sua escala oficial da <strong>Equipe de Relato</strong> (vigência a partir de <strong>14/12/2026</strong>).
+        <span class="warning-highlight">Após confirmar, a escala permanece vinculada a este dispositivo.</span>
+      </p>
+
+      <div class="onboarding-name-box">
+        <label class="form-label text-left" for="onboarding-nickname">Identificação do analista</label>
+        <input type="text" id="onboarding-nickname" placeholder="Nome ou apelido" class="form-input mb-0" maxlength="25" />
+      </div>
+
+      <div class="scale-selector-grid">
+        <button type="button" class="scale-option-card" data-scale="1">
+          <div class="scale-option-header">
+            <span class="scale-badge">Escala 01</span>
+            <span class="scale-cycle">Ciclo 6×2 · 14/12</span>
+          </div>
+          <p class="scale-preview">Primeira folga: <strong>19 e 20 de Dezembro</strong> (Sáb e Dom)</p>
+        </button>
+
+        <button type="button" class="scale-option-card" data-scale="2">
+          <div class="scale-option-header">
+            <span class="scale-badge">Escala 02</span>
+            <span class="scale-cycle">Ciclo 6×2 · 14/12</span>
+          </div>
+          <p class="scale-preview">Primeira folga: <strong>18 e 19 de Dezembro</strong> (Sex e Sáb)</p>
+        </button>
+
+        <button type="button" class="scale-option-card" data-scale="3">
+          <div class="scale-option-header">
+            <span class="scale-badge">Escala 03</span>
+            <span class="scale-cycle">Transição · 14/12</span>
+          </div>
+          <p class="scale-preview">Primeira folga: <strong>18–19/Dez</strong> e <strong>26–28/Dez</strong></p>
+        </button>
+      </div>
+
+      <button type="button" id="confirm-scale-btn" class="btn-primary btn-full" disabled>
+        Confirmar Vinculação
+      </button>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="n3-logo-mini">
+          <span>N3</span>
+        </div>
+        <div>
+          <div class="header-brand-row">
+            <span class="header-brand">PicPay</span>
+            <span class="brand-divider">/</span>
+            <span class="header-unit">Relato</span>
+          </div>
+          <div class="header-status-row">
+            <span id="active-scale-pill" class="scale-pill">Escala --</span>
+            <span id="offline-indicator" class="status-dot online" title="Status de Conexão"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Alternar Tema" title="Alternar aparência">
+          <svg id="theme-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="open-notif-center-btn" class="icon-btn" aria-label="Central de Alertas" title="Central de Alertas">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="notif-badge-dot" class="notif-dot hidden"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA (TABS) -->
+    <main class="main-viewport">
+
+      <!-- ABA 1: HOJE & CLIMA -->
+      <section id="tab-home" class="tab-panel active">
+        <!-- Banner Especial -->
+        <div id="special-event-banner" class="special-banner hidden"></div>
+
+        <!-- Card Status de Hoje -->
+        <div class="hero-status-card" id="today-status-card">
+          <div class="hero-top">
+            <span class="hero-date" id="today-full-date">--</span>
+            <div class="hero-badges-group">
+              <span class="ho-badge hidden" id="today-ho-badge">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                </svg>
+                Home Office
+              </span>
+              <span class="hero-tag" id="today-shift-tag">Carregando</span>
+            </div>
+          </div>
+          <h2 class="hero-headline" id="today-headline">--</h2>
+          <p class="hero-subtext" id="today-subtext">--</p>
+          
+          <div class="countdown-stack">
+            <div class="next-off-banner">
+              <span class="countdown-label">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Próxima folga
+              </span>
+              <strong id="next-off-countdown">--</strong>
+            </div>
+            <div class="next-off-banner weekend-banner">
+              <span class="countdown-label">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Próximo FDS livre (Sáb + Dom)
+              </span>
+              <strong id="next-weekend-countdown">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget de Clima Animado (Hoje e Amanhã) -->
+        <div class="weather-container">
+          <div class="section-header-inline">
+            <h3>Condições Climáticas</h3>
+            <button type="button" class="location-tag" id="weather-city" title="Toque para atualizar sua localização GPS">Localizando...</button>
+          </div>
+
+          <div class="weather-cards-grid">
+            <!-- Clima Hoje -->
+            <div class="weather-card" id="weather-today-card">
+              <div class="weather-card-top">
+                <span class="weather-day-label">Hoje</span>
+                <div class="weather-anim-stage" id="weather-anim-today"></div>
+              </div>
+              <div class="weather-temp" id="weather-temp-today">--°</div>
+              <div class="weather-desc" id="weather-desc-today">Atualizando...</div>
+              <div class="weather-minmax" id="weather-minmax-today">Mín --° · Máx --°</div>
+            </div>
+
+            <!-- Clima Amanhã -->
+            <div class="weather-card" id="weather-tomorrow-card">
+              <div class="weather-card-top">
+                <span class="weather-day-label">Amanhã</span>
+                <div class="weather-anim-stage" id="weather-anim-tomorrow"></div>
+              </div>
+              <div class="weather-temp" id="weather-temp-tomorrow">--°</div>
+              <div class="weather-desc" id="weather-desc-tomorrow">Atualizando...</div>
+              <div class="weather-minmax" id="weather-minmax-tomorrow">Mín --° · Máx --°</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumo Rápido do Mês -->
+        <div class="section-header-inline mt-4">
+          <h3>Resumo do Mês Vigente</h3>
+        </div>
+        <div class="quick-metrics-grid">
+          <div class="metric-box">
+            <span class="metric-value text-green" id="metric-work-days">0</span>
+            <span class="metric-label">Turnos</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value text-pink" id="metric-off-days">0</span>
+            <span class="metric-label">Folgas</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value text-cyan" id="metric-extra-balance">0h</span>
+            <span class="metric-label">Saldo Extras</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: CALENDÁRIO DA ESCALA -->
+      <section id="tab-calendar" class="tab-panel hidden">
+        <div class="calendar-controls">
+          <button type="button" id="prev-month-btn" class="cal-nav-btn" aria-label="Mês anterior">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <div class="cal-title-group">
+            <h2 id="calendar-month-label">Dezembro 2026</h2>
+            <button type="button" id="go-today-btn" class="btn-chip">Hoje</button>
+          </div>
+          <button type="button" id="next-month-btn" class="cal-nav-btn" aria-label="Próximo mês">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="calendar-legend">
+          <span><i class="dot work"></i> Trabalho</span>
+          <span><i class="dot off"></i> Folga</span>
+          <span><i class="dot ho"></i> Home Office</span>
+          <span><i class="dot holiday"></i> Feriado</span>
+        </div>
+
+        <div class="calendar-grid-wrapper" id="calendar-swipe-area">
+          <div class="weekdays-row">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div id="calendar-days-grid" class="days-grid"></div>
+          <div class="swipe-hint">Toque em um dia para apontar horas ou arraste para alternar meses</div>
+        </div>
+
+        <!-- Botão Exportar / Compartilhar WhatsApp -->
+        <button type="button" id="open-whatsapp-options-btn" class="btn-whatsapp-premium btn-full">
+          <span class="wa-icon-circle">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+          </span>
+          <div class="wa-btn-text">
+            <strong>Compartilhar Escala via WhatsApp</strong>
+            <small>Enviar resumo semanal, folgas ou fechamento mensal</small>
+          </div>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="wa-arrow">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </section>
+
+      <!-- ABA 3: APONTAMENTOS & CALCULADORA HE/BH -->
+      <section id="tab-records" class="tab-panel hidden">
+        <div class="records-summary-card">
+          <div class="section-header-inline">
+            <h3>Banco & Horas Extras</h3>
+            <span class="calc-badge">Fator 50% / 100%</span>
+          </div>
+
+          <div class="calc-highlight-box">
+            <div>
+              <span class="calc-sub">Saldo Total Convertido</span>
+              <strong class="calc-big-value" id="total-converted-hours">0h</strong>
+            </div>
+            <div class="calc-breakdown">
+              <small id="breakdown-50">50%: 0h</small>
+              <small id="breakdown-100">100%: 0h (×2)</small>
+            </div>
+          </div>
+
+          <div class="records-stats-row">
+            <div class="stat-pill">
+              <strong id="total-he-count">0h</strong>
+              <span>Hora Extra</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="total-bh-count">0h</strong>
+              <span>Banco</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="total-comp-count">0</strong>
+              <span>Compens.</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="total-med-count">0</strong>
+              <span>Atestados</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header-inline">
+          <h3>Apontamentos</h3>
+          <button type="button" id="add-record-shortcut" class="btn-chip">+ Novo Registro</button>
+        </div>
+
+        <div id="records-list-container" class="records-list">
+          <!-- Renderizado via JS -->
+        </div>
+      </section>
+
+      <!-- ABA 4: CONFIGURAÇÕES & IDENTIFICAÇÃO -->
+      <section id="tab-settings" class="tab-panel hidden">
+        <div class="settings-card">
+          <h3>Perfil Operacional</h3>
+          <p class="settings-desc">Dados de exibição e parâmetros vinculados à sua escala.</p>
+
+          <div class="nickname-edit-group">
+            <label class="form-label" for="settings-nickname-input">Nome de exibição</label>
+            <div class="nickname-input-row">
+              <input type="text" id="settings-nickname-input" placeholder="Digite seu nome ou apelido" class="form-input mb-0" maxlength="25" />
+              <button type="button" id="save-nickname-btn" class="btn-primary btn-compact">Salvar</button>
+            </div>
+          </div>
+
+          <div class="info-row mt-12">
+            <span>Operação</span>
+            <strong>PicPay · Equipe de Relato (N3)</strong>
+          </div>
+          <div class="info-row">
+            <span>Escala Vinculada</span>
+            <strong id="settings-locked-scale">Escala --</strong>
+          </div>
+          <div class="info-row">
+            <span>Início da Vigência</span>
+            <strong>14/12/2026</strong>
+          </div>
+          <div class="info-row">
+            <span>Regime Remoto</span>
+            <strong>Finais de semana e feriados</strong>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Segurança Local</h3>
+          <p class="settings-desc">Controle de acesso e verificação de integridade dos dados locais.</p>
+
+          <div class="setting-row">
+            <div>
+              <strong>Bloqueio por PIN (4 dígitos)</strong>
+              <small>Exigir senha numérica ao abrir o aplicativo</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-pin-lock" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="info-row">
+            <span>Integridade da Escala</span>
+            <strong class="text-green" id="security-integrity-badge">Assinatura válida</strong>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Portabilidade de Dados</h3>
+          <p class="settings-desc">Exporte ou restaure seu histórico de apontamentos em formato JSON.</p>
+          <div class="btn-group-row">
+            <button type="button" id="export-backup-btn" class="btn-secondary">Exportar JSON</button>
+            <label class="btn-secondary file-label">
+              Importar JSON
+              <input type="file" id="import-backup-input" accept=".json" hidden />
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item active" data-target="tab-home">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Resumo</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="tab-calendar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Escala</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="tab-records">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Horas</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="tab-settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL CENTRAL DE NOTIFICAÇÕES -->
+  <div id="notif-center-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet" id="notif-center-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <h3>Central de Alertas</h3>
+          <span class="settings-desc">Lembretes automáticos na véspera às 13h</span>
+        </div>
+        <button type="button" id="close-notif-center-btn" class="close-btn" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="notif-toggles-box">
+        <div class="setting-row border-none pt-0">
+          <div>
+            <strong>Turnos em Home Office</strong>
+            <small>Notificar na véspera de operação remota</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-notif-ho" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Dias de Folga</strong>
+            <small>Notificar na véspera dos dias de descanso</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-notif-off" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Datas Comemorativas</strong>
+            <small>Confraternização, feriados e eventos da equipe</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-notif-special" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="notif-feed-header">
+        <span>Próximos Eventos Programados</span>
+      </div>
+      <div id="notif-center-feed" class="notif-feed-list">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE APONTAMENTO DO DIA -->
+  <div id="day-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet" id="day-modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-date-title">14 de Dezembro de 2026</h3>
+          <div class="modal-badges-row">
+            <span id="modal-shift-badge" class="scale-pill">Trabalho</span>
+            <span id="modal-ho-badge" class="ho-badge hidden">Home Office</span>
+          </div>
+        </div>
+        <button type="button" id="close-modal-btn" class="close-btn" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="day-record-form" class="modal-form">
+        <input type="hidden" id="record-date-iso" />
+
+        <label class="form-label">Classificação</label>
+        <div class="type-chips-grid">
+          <label class="type-chip">
+            <input type="radio" name="recordType" value="HE" checked />
+            <span>Hora Extra</span>
+          </label>
+          <label class="type-chip">
+            <input type="radio" name="recordType" value="BH" />
+            <span>Banco de Horas</span>
+          </label>
+          <label class="type-chip">
+            <input type="radio" name="recordType" value="COMP" />
+            <span>Compensação</span>
+          </label>
+          <label class="type-chip">
+            <input type="radio" name="recordType" value="ATESTADO" />
+            <span>Atestado</span>
+          </label>
+          <label class="type-chip">
+            <input type="radio" name="recordType" value="TROCA" />
+            <span>Troca / Folga</span>
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="form-label" for="record-hours">Duração (horas)</label>
+            <input type="number" id="record-hours" step="0.5" min="0" max="24" placeholder="Ex: 2.0" class="form-input mb-0" />
+          </div>
+          <div>
+            <label class="form-label" for="record-impact">Impacto na Escala</label>
+            <select id="record-impact" class="form-input mb-0">
+              <option value="none">Manter escala original</option>
+              <option value="to_off">Converter em Folga</option>
+              <option value="to_work">Converter em Trabalho</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Opção 100% -->
+        <div class="rate-toggle-box" id="rate-100-box">
+          <div>
+            <strong>Adicional 100% (Dobrado)</strong>
+            <small id="rate-100-hint">Feriados nacionais ou folgas convocadas</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="record-is-100" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div>
+          <label class="form-label" for="record-note">Observação</label>
+          <input type="text" id="record-note" placeholder="Detalhe opcional do apontamento" class="form-input" maxlength="80" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="delete-record-btn" class="btn-danger hidden">Excluir</button>
+          <button type="submit" class="btn-primary flex-1">Salvar Apontamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE OPÇÕES DO WHATSAPP -->
+  <div id="whatsapp-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <h3>Compartilhar via WhatsApp</h3>
+          <span class="settings-desc">Selecione o formato de envio</span>
+        </div>
+        <button type="button" id="close-wa-modal-btn" class="close-btn" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="wa-options-list">
+        <button type="button" class="wa-option-card" data-wa-mode="off_month">
+          <span class="wa-opt-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </span>
+          <div>
+            <strong>Folgas do Mês</strong>
+            <small>Lista cronológica das folgas do mês selecionado</small>
+          </div>
+        </button>
+
+        <button type="button" class="wa-option-card" data-wa-mode="week_schedule">
+          <span class="wa-opt-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Programação dos Próximos 7 Dias</strong>
+            <small>Detalha turnos presenciais, Home Office e folgas</small>
+          </div>
+        </button>
+
+        <button type="button" class="wa-option-card" data-wa-mode="full_month">
+          <span class="wa-opt-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </span>
+          <div>
+            <strong>Relatório Mensal Consolidado</strong>
+            <small>Inclui folgas, dias remotos e saldo de horas extras</small>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA DE BLOQUEIO PIN (CAMADA DE SEGURANÇA) -->
+  <div id="pin-lock-overlay" class="onboarding-overlay hidden">
+    <div class="onboarding-card">
+      <div class="n3-logo-badge">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#04130B" stroke-width="2.2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2 id="pin-modal-title">Acesso Protegido</h2>
+      <p class="onboarding-desc" id="pin-modal-desc">Informe seu PIN de 4 dígitos para desbloquear.</p>
+      <input type="password" id="pin-code-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" class="form-input pin-input-center" />
+      <button type="button" id="submit-pin-btn" class="btn-primary btn-full">Desbloquear</button>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="toast hidden"></div>
+
+</body>
+</html>
