@@ -1461,3 +1461,21 @@ input:checked + .slider::before {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   white-space: nowrap;
 }
+
+.day-cell.holiday {
+  background: #FFC933;
+  border-color: #FFC933;
+  color: #1F1600;
+}
+
+.day-cell.holiday.off {
+  border: 2px solid var(--accent-pink);
+}
+
+.day-cell.holiday .day-note-badge {
+  color: #1F1600;
+}
+
+.day-cell.optional-day {
+  border: 2px dashed #FFC933;
+}

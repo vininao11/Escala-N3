@@ -21,41 +21,27 @@ const START_DATE = new Date(2026, 11, 14, 0, 0, 0);
 const SILENT_NOTIF_HOUR = 13;
 const SILENT_NOTIF_MINUTE = 0;
 
-// Tabela exata de transição da Escala 3 (14/12/2026 a 04/01/2027) conforme sistema oficial
-const SCALE_3_TRANSITION = {
-  '2026-12-14': 'work',
-  '2026-12-15': 'work',
-  '2026-12-16': 'work',
-  '2026-12-17': 'work',
-  '2026-12-18': 'off',
-  '2026-12-19': 'off',
-  '2026-12-20': 'work',
-  '2026-12-21': 'work',
-  '2026-12-22': 'work',
-  '2026-12-23': 'work',
-  '2026-12-24': 'work',
-  '2026-12-25': 'work',
-  '2026-12-26': 'off',
-  '2026-12-27': 'off',
-  '2026-12-28': 'off',
-  '2026-12-29': 'work',
-  '2026-12-30': 'work',
-  '2026-12-31': 'work',
-  '2027-01-01': 'work',
-  '2027-01-02': 'work',
-  '2027-01-03': 'off',
-  '2027-01-04': 'off'
+const SCALE_CYCLE = 'WWWWWFWWWWFFWWWWWWFFF';
+
+const SCALE_ANCHORS = {
+  1: Date.UTC(2026, 11, 15),
+  2: Date.UTC(2026, 11, 22),
+  3: Date.UTC(2026, 11, 29)
+};
+
+const OPTIONAL_DAYS = {
+  '2027-02-08': 'Carnaval 🎭',
+  '2027-02-09': 'Carnaval 🎭',
+  '2027-05-27': 'Corpus Christi'
 };
 
 // Feriados Nacionais (2026-2027)
 const HOLIDAYS = {
   '2026-12-25': 'Natal 🎄',
   '2027-01-01': 'Ano Novo 🎆',
-  '2027-02-09': 'Carnaval 🎭',
   '2027-03-26': 'Sexta-feira Santa',
   '2027-04-21': 'Tiradentes',
   '2027-05-01': 'Dia do Trabalho',
-  '2027-05-27': 'Corpus Christi',
   '2027-09-07': 'Independência do Brasil',
   '2027-10-12': 'Nossa Sra. Aparecida',
   '2027-11-02': 'Finados',
@@ -302,31 +288,15 @@ function getBaseShiftStatus(dateObj, scaleNum) {
     return 'pre_scale';
   }
 
-  // Escala 1: 14-18/12 Trabalho (5 dias), 19-20/12 Folga, depois ciclo 6x2 contínuo
-  if (scaleNum === 1) {
-    const cyclePos = (diffDays + 1) % 8;
-    return cyclePos < 6 ? 'work' : 'off';
+  const anchor = SCALE_ANCHORS[Number(scaleNum)];
+  if (anchor === undefined) {
+    return 'pre_scale';
   }
 
-  // Escala 2: 14-17/12 Trabalho (4 dias), 18-19/12 Folga, depois ciclo 6x2 contínuo
-  if (scaleNum === 2) {
-    const cyclePos = (diffDays + 2) % 8;
-    return cyclePos < 6 ? 'work' : 'off';
-  }
-
-  // Escala 3: Transição oficial de Dezembro/Janeiro + ciclo 6x2 contínuo a partir de 03/01/2027
-  if (scaleNum === 3) {
-    const iso = toISODate(target);
-    if (SCALE_3_TRANSITION[iso]) {
-      return SCALE_3_TRANSITION[iso];
-    }
-    // A partir de 03/01/2027 (diffDays === 20): 03 e 04/01 Folga (pos 6 e 7), 05-10/01 Trabalho (pos 0..5)
-    const daysSinceJan3 = diffDays - 20;
-    const cyclePos = (((daysSinceJan3 + 6) % 8) + 8) % 8;
-    return cyclePos < 6 ? 'work' : 'off';
-  }
-
-  return 'work';
+  const utc = Date.UTC(target.getFullYear(), target.getMonth(), target.getDate());
+  const days = Math.round((utc - anchor) / 86400000);
+  const length = SCALE_CYCLE.length;
+  return SCALE_CYCLE[((days % length) + length) % length] === 'W' ? 'work' : 'off';
 }
 
 function getEffectiveDayInfo(dateObj) {
@@ -343,8 +313,12 @@ function getEffectiveDayInfo(dateObj) {
     if (record.impact === 'to_work') effectiveStatus = 'work';
   }
 
-  // Regra oficial: Todo dia de trabalho em Final de Semana ou Feriado é Home Office
-  const isHomeOffice = effectiveStatus === 'work' && (isWeekend || Boolean(holiday));
+  const optionalDay = OPTIONAL_DAYS[iso] || null;
+  const month = dateObj.getMonth();
+  const day = dateObj.getDate();
+  const isRecess = (month === 11 && day >= 24) || (month === 0 && day <= 3);
+  const isHomeOffice = effectiveStatus === 'work' && (isWeekend || Boolean(holiday) || isRecess);
+  const hoReason = holiday ? `Feriado (${holiday})` : isRecess ? 'Período de fim de ano' : 'Fim de semana';
 
   // Elegível automaticamente a 100% se for Feriado ou Folga original convertida em trabalho
   const isDoubleRateEligible = Boolean(holiday) || baseStatus === 'off';
@@ -357,7 +331,9 @@ function getEffectiveDayInfo(dateObj) {
     isWeekend,
     isDoubleRateEligible,
     record,
-    holiday
+    holiday,
+    optionalDay,
+    hoReason
   };
 }
 
@@ -429,9 +405,7 @@ function renderHomeDashboard() {
     if (info.isHomeOffice) {
       hoBadge.classList.remove('hidden');
       headline.textContent = `Turno remoto${nameSuffix}`;
-      subtext.textContent = info.holiday
-        ? `Feriado (${info.holiday}) · Operação em Home Office`
-        : 'Fim de semana · Operação em Home Office';
+      subtext.textContent = `${info.hoReason} · Operação em Home Office`;
     } else {
       hoBadge.classList.add('hidden');
       headline.textContent = `Turno presencial${nameSuffix}`;
@@ -534,6 +508,7 @@ function renderCalendar() {
     cell.className = `day-cell ${info.effectiveStatus}`;
     if (info.iso === todayIso) cell.classList.add('today');
     if (info.holiday) cell.classList.add('holiday');
+    if (info.optionalDay) cell.classList.add('optional-day');
 
     const numSpan = document.createElement('span');
     numSpan.textContent = day;
@@ -544,6 +519,13 @@ function renderCalendar() {
       hoSpan.className = 'day-ho-icon';
       hoSpan.textContent = '🏠';
       cell.appendChild(hoSpan);
+    }
+
+    if (info.holiday && info.effectiveStatus === 'off' && !info.record) {
+      const offSpan = document.createElement('span');
+      offSpan.className = 'day-note-badge';
+      offSpan.textContent = 'FOLGA';
+      cell.appendChild(offSpan);
     }
 
     if (info.record) {
@@ -637,7 +619,7 @@ function renderNotifCenterFeed() {
     } else if (state.notifCenter.hoEnabled && info.isHomeOffice) {
       items.push({
         title: `🏠 ${dateStr} • Turno em Home Office`,
-        body: info.holiday ? `Operação remota (${info.holiday})` : 'Operação remota de fim de semana'
+        body: `Operação remota · ${info.hoReason}`
       });
     }
   }
@@ -687,7 +669,7 @@ function buildTargetedNotification(tomorrowDate) {
   if (state.notifCenter.hoEnabled && info.isHomeOffice) {
     return {
       title: '🏠 Amanhã tem Home Office!',
-      body: `Fala, ${name}! Amanhã seu turno será em Home Office (${info.holiday || 'Fim de semana'}). Bom trabalho de casa! 💻☕`
+      body: `Fala, ${name}! Amanhã seu turno será em Home Office (${info.hoReason}). Bom trabalho de casa! 💻☕`
     };
   }
 

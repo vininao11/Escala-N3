@@ -1,7 +1,7 @@
 {
   "name": "Escala N3 | PicPay - Equipe de Relato",
   "short_name": "Escala N3",
-  "description": "Controle de escala 6x2, Home Office, banco de horas e folgas da Equipe de Relato PicPay.",
+  "description": "Controle de escala, Home Office, banco de horas e folgas da Equipe de Relato PicPay.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0A0F0D",
